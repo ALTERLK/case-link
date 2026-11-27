@@ -7,6 +7,7 @@ from hashlib import sha256
 from pathlib import Path
 from time import perf_counter
 import os
+from tempfile import NamedTemporaryFile
 
 import numpy as np
 
@@ -33,6 +34,22 @@ def read_vectors(domain: str, part: str, rows: Titles) -> np.ndarray:
     if values.shape != (len(rows.ids), 384) or not np.isfinite(values).all():
         raise ValueError("Invalid embedding cache")
     return values.astype(np.float32)
+
+
+def save_vectors(path: Path, encoded: np.ndarray):
+    """Publish a complete public benchmark cache, even across parallel starts."""
+    values = np.asarray(encoded, dtype=np.float16)
+    if values.ndim != 2 or values.shape[1] != 384 or not np.isfinite(values).all():
+        raise ValueError("Invalid embeddings")
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with NamedTemporaryFile(dir=path.parent, suffix=".part", delete=False) as f:
+        temp = Path(f.name)
+    try:
+        with temp.open("wb") as f:
+            np.save(f, values, allow_pickle=False)
+        os.replace(temp, path)
+    finally:
+        temp.unlink(missing_ok=True)
 
 
 class TextModel:
@@ -106,11 +123,7 @@ def main():
                 continue
             start = perf_counter()
             encoded = model(rows.texts, args.batch)
-            path.parent.mkdir(parents=True, exist_ok=True)
-            temp = path.with_suffix(".part")
-            with temp.open("wb") as f:
-                np.save(f, encoded.astype(np.float16), allow_pickle=False)
-            os.replace(temp, path)
+            save_vectors(path, encoded)
             print(
                 domain,
                 part,

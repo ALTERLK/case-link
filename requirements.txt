@@ -1,0 +1,6 @@
+# First install a platform-specific CPU or CUDA PyTorch wheel. See README.md.
+-r requirements-core.txt
+transformers==4.48.3
+tokenizers==0.21.0
+safetensors==0.5.3
+huggingface-hub==0.28.1

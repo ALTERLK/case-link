@@ -1,0 +1,598 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Case Link • Review</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f7f7f4;
+      --line: #dedfd8;
+      --ink: #192e29;
+      --dim: #566761;
+      --active: #11624e;
+      --muted: #e3efe8;
+    }
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      background: var(--paper);
+      margin: 0;
+      color: var(--ink);
+      font:
+        15px/1.5 "Segoe UI",
+        Arial,
+        sans-serif;
+    }
+    button,
+    textarea,
+    input {
+      font: inherit;
+      color: inherit;
+    }
+    button {
+      border: 1px solid #c5cdc9;
+      border-radius: 7px;
+      padding: 9px 14px;
+      background: white;
+      cursor: pointer;
+      font-weight: 600;
+      line-height: 1.4;
+    }
+    button:hover:not(:disabled) {
+      border-color: var(--ink);
+      background: var(--muted);
+    }
+    button:disabled {
+      cursor: default;
+      opacity: 0.55;
+    }
+    button.primary {
+      background: var(--active);
+      border-color: var(--active);
+      color: white;
+    }
+    button.primary:hover:not(:disabled) {
+      background: #0c4838;
+      color: white;
+    }
+    :focus-visible {
+      outline: 3px solid #b65b2e;
+      outline-offset: 3px;
+    }
+    .wrap {
+      max-width: 1190px;
+      padding: 0 38px;
+      margin: auto;
+    }
+    header {
+      background: #162f2a;
+      color: #fff;
+    }
+    header .wrap,
+    .row,
+    .tools,
+    .stats {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+    header .wrap {
+      padding-block: 18px;
+      justify-content: space-between;
+    }
+    .brand {
+      font-size: 19px;
+      font-weight: 650;
+      letter-spacing: -0.5px;
+    }
+    .badge {
+      background: #254940;
+      padding: 5px 10px;
+      border-radius: 6px;
+      font-size: 13px;
+    }
+    .mark {
+      display: inline-flex;
+      align-items: center;
+      width: 28px;
+      height: 22px;
+      position: relative;
+      vertical-align: -5px;
+      margin-right: 9px;
+    }
+    .mark:before,
+    .mark:after {
+      content: "";
+      width: 15px;
+      height: 9px;
+      position: absolute;
+      border: 2px solid #b3ead6;
+      border-radius: 10px;
+      transform: rotate(-36deg);
+    }
+    .mark:before {
+      top: 8px;
+    }
+    .mark:after {
+      left: 10px;
+      top: 1px;
+    }
+    h1 {
+      font:
+        normal clamp(34px, 4vw, 49px) / 1.12 Georgia,
+        serif;
+      letter-spacing: -1.6px;
+      margin: 36px 0 8px;
+    }
+    p {
+      margin: 0 0 16px;
+    }
+    h2 {
+      font-size: 19px;
+      font-weight: 650;
+      letter-spacing: -0.3px;
+      margin: 0;
+    }
+    .small,
+    small,
+    footer {
+      font-size: 13px;
+      color: var(--dim);
+    }
+    .small {
+      margin: 0;
+    }
+    main > p {
+      color: var(--dim);
+    }
+    .board {
+      display: grid;
+      grid-template-columns: minmax(300px, 36%) 1fr;
+      gap: 26px;
+      align-items: start;
+      margin-top: 27px;
+    }
+    .panel {
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 13px;
+      padding: 22px;
+    }
+    label {
+      font-weight: 600;
+      display: block;
+      font-size: 14px;
+    }
+    textarea {
+      display: block;
+      resize: vertical;
+      background: #fafbf9;
+      border: 1px solid #c9d2cc;
+      border-radius: 8px;
+      padding: 12px;
+      width: 100%;
+      height: 225px;
+      margin: 10px 0;
+      font-size: 14px;
+    }
+    input {
+      width: 70px;
+      border: 1px solid #c2ccc6;
+      padding: 7px 9px;
+      border-radius: 6px;
+    }
+    .row {
+      justify-content: space-between;
+    }
+    .tools {
+      flex-wrap: wrap;
+      margin: 18px 0 0;
+    }
+    .tools button {
+      flex: 1;
+      white-space: nowrap;
+    }
+    #sample {
+      padding: 5px 0;
+      background: none;
+      border: none;
+      color: var(--active);
+      font-size: 13px;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    #sample:disabled {
+      display: none;
+    }
+    .rule {
+      border-top: 1px solid var(--line);
+      margin-top: 18px;
+      padding-top: 13px;
+    }
+    .stats {
+      justify-content: space-between;
+      margin-bottom: 15px;
+      flex-wrap: wrap;
+    }
+    #status {
+      font-size: 14px;
+      color: var(--dim);
+      margin: 6px 0 14px;
+    }
+    #status.error {
+      color: #ab3218;
+    }
+    .empty {
+      border: 1px dashed #bdcac3;
+      border-radius: 13px;
+      padding: 40px 26px;
+      text-align: left;
+      max-width: 700px;
+    }
+    .empty h3 {
+      font:
+        normal 26px/1.28 Georgia,
+        serif;
+      margin: 0 0 10px;
+    }
+    .empty p {
+      margin: 0;
+      max-width: 49ch;
+      color: var(--dim);
+    }
+    .item {
+      margin-bottom: 13px;
+      overflow-wrap: anywhere;
+    }
+    .id {
+      font:
+        600 12px/1.4 Consolas,
+        monospace;
+      color: var(--dim);
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+    .subject {
+      font-size: 18px;
+      line-height: 1.4;
+      letter-spacing: -0.25px;
+      font-weight: 640;
+      margin: 9px 0 15px;
+    }
+    .suggestion {
+      border-left: 3px solid #448d74;
+      padding: 11px 13px;
+      margin-bottom: 15px;
+      background: #f0f6f2;
+      border-radius: 0 6px 6px 0;
+    }
+    .suggestion p {
+      margin: 4px 0 0;
+      font-size: 16px;
+    }
+    .gap {
+      font-weight: 600;
+      font-size: 12px;
+      background: var(--muted);
+      padding: 4px 9px;
+      border-radius: 5px;
+      color: #125541;
+    }
+    .verdict {
+      color: var(--active);
+      font-weight: 620;
+    }
+    .count {
+      font-variant-numeric: tabular-nums;
+    }
+    footer {
+      margin: 30px 0;
+      border-top: 1px solid var(--line);
+      padding: 16px 0;
+    }
+    @media (max-width: 850px) {
+      .board {
+        grid-template-columns: 1fr;
+      }
+      .wrap {
+        padding: 0 18px;
+      }
+      .panel {
+        padding: 18px;
+      }
+      textarea {
+        height: 140px;
+      }
+      .badge {
+        font-size: 12px;
+      }
+      .item .row {
+        flex-wrap: wrap;
+      }
+      .stats {
+        gap: 6px;
+      }
+    }
+  </style>
+  <header>
+    <div class="wrap">
+      <span class="brand"
+        ><span class="mark" aria-hidden="true"></span>Case Link</span
+      ><span id="collection" class="badge">Local review</span>
+    </div>
+  </header>
+  <main class="wrap">
+    <h1>Review possible duplicates</h1>
+    <p>
+      Compare each question with one archived discussion. Your decisions stay on
+      this machine.
+    </p>
+    <div class="board">
+      <section class="panel">
+        <div class="row">
+          <h2>Incoming titles</h2>
+          <button id="sample" disabled>Load examples</button>
+        </div>
+        <p class="small" id="instructions">
+          Enter one title per line, up to 256 titles.
+        </p>
+        <textarea
+          id="titles"
+          aria-label="Incoming titles"
+          aria-describedby="instructions"
+          placeholder="Paste titles here"
+        ></textarea>
+        <div class="row">
+          <label for="capacity">Review slots</label
+          ><input id="capacity" type="number" min="1" max="128" value="3" />
+        </div>
+        <div class="tools">
+          <button class="primary" id="run">Build queue</button
+          ><button id="clear">Clear</button>
+        </div>
+        <p class="small rule" id="policy">
+          The queue can leave slots empty when matches are uncertain.
+        </p>
+      </section>
+      <section>
+        <div class="stats">
+          <h2>Review queue</h2>
+          <span id="progress" class="count small"></span>
+        </div>
+        <p id="status" role="status" aria-live="polite"></p>
+        <div id="items">
+          <div class="empty">
+            <h3>Ready for a batch</h3>
+            <p>
+              The most distinct matches appear first. You can accept or reject
+              each one. The original issues stay open.
+            </p>
+          </div>
+        </div>
+      </section>
+    </div>
+    <footer>
+      Local workspace. The review database keeps IDs, scores and decisions. It
+      does not store incoming titles.
+      <a
+        href="/study"
+        style="color: var(--active)"
+        target="_blank"
+        rel="noopener"
+        >Compare review budgets</a
+      >
+    </footer>
+  </main>
+  <script>
+    "use strict";
+    const el = (id) => document.getElementById(id);
+    const empty = el("items").cloneNode(true);
+    const node = (tag, style, txt) => {
+      const x = document.createElement(tag);
+      x.className = style;
+      x.textContent = txt;
+      return x;
+    };
+    let examples = [],
+      batch = null,
+      subjects = new Map(),
+      busy = false,
+      request = null;
+    async function api(path, body) {
+      const opts = body
+        ? {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(body),
+          }
+        : {};
+      const r = await fetch("/v1/" + path, opts);
+      if (!r.ok) {
+        const err = await r.json().catch(() => ({}));
+        throw new Error(err.detail || "Please retry the request.");
+      }
+      return r.json();
+    }
+    function status(text, bad = false) {
+      el("status").textContent = text;
+      el("status").className = bad ? "error" : "";
+    }
+    function lock(value) {
+      busy = value;
+      document
+        .querySelectorAll("button,input,textarea")
+        .forEach((x) => (x.disabled = value));
+      el("sample").disabled = value || !examples.length;
+    }
+    function reset() {
+      batch = null;
+      request = null;
+      subjects.clear();
+      el("progress").textContent = "";
+      status("");
+      el("items").replaceChildren(...empty.cloneNode(true).childNodes);
+    }
+    function display() {
+      const rows = batch.items.filter((r) => r.status === "review");
+      const count = rows.filter((r) => r.outcome).length;
+      el("progress").textContent = count + " of " + rows.length + " reviewed";
+      const left = batch.items.filter((r) => r.status === "ambiguous").length;
+      const above = batch.items.filter(
+        (r) => r.status === "over_capacity",
+      ).length;
+      const missing = batch.items.length - rows.length - above - left;
+      status(
+        batch.items.length +
+          " titles received. " +
+          left +
+          " ambiguous, " +
+          above +
+          " beyond capacity, " +
+          (missing ? missing + " unavailable, " : "") +
+          rows.length +
+          " for review.",
+      );
+      el("items").replaceChildren();
+      if (!rows.length) {
+        const box = node("div", "empty", "");
+        box.append(
+          node("h3", "", "No strong matches"),
+          node(
+            "p",
+            "",
+            "Continue normal triage for this batch. No case was changed.",
+          ),
+        );
+        el("items").append(box);
+      }
+      for (const r of rows) {
+        const card = node("article", "panel item", "");
+        const bar = node("div", "row", "");
+        bar.append(
+          node("span", "id", "Incoming " + r.ticket),
+          node("span", "gap", "Score gap " + r.gap.toFixed(6)),
+        );
+        const ref = node("div", "suggestion", "");
+        ref.append(
+          node("span", "id", "Reference " + r.source),
+          node("p", "", r.reference),
+        );
+        card.append(bar, node("h3", "subject", subjects.get(r.ticket)), ref);
+        if (r.outcome)
+          card.append(
+            node(
+              "span",
+              "verdict",
+              r.outcome === "accept" ? "Link accepted" : "Link rejected",
+            ),
+          );
+        else {
+          const actions = node("div", "row", "");
+          for (const a of ["reject", "accept"]) {
+            const b = node(
+              "button",
+              a === "accept" ? "primary" : "",
+              a === "accept" ? "Accept link" : "Reject link",
+            );
+            b.setAttribute("aria-label", b.textContent + " for " + r.ticket);
+            b.onclick = () => vote(r, a);
+            actions.append(b);
+          }
+          card.append(actions);
+        }
+        el("items").append(card);
+      }
+    }
+    async function vote(row, outcome) {
+      if (busy) return;
+      lock(true);
+      try {
+        const p = "batches/" + batch.batch;
+        await api(p + "/feedback", {
+          ticket: row.ticket,
+          source: row.source,
+          outcome,
+        });
+        batch = await api(p);
+        display();
+      } catch (e) {
+        try {
+          batch = await api("batches/" + batch.batch);
+          display();
+        } catch {}
+        status(e.message, true);
+      } finally {
+        lock(false);
+      }
+    }
+    el("sample").onclick = () => {
+      reset();
+      el("titles").value = examples.join("\n");
+      status(
+        examples.length +
+          " public examples loaded. Choose your review capacity.",
+      );
+    };
+    el("clear").onclick = () => {
+      reset();
+      el("titles").value = "";
+      el("titles").focus();
+    };
+    el("titles").oninput = reset;
+    el("capacity").oninput = reset;
+    el("run").onclick = async () => {
+      if (busy) return;
+      const lines = el("titles")
+        .value.split(/\r?\n/)
+        .map((t) => t.trim())
+        .filter(Boolean);
+      const slots = el("capacity").valueAsNumber;
+      if (
+        !lines.length ||
+        lines.length > 256 ||
+        lines.some((t) => t.length > 512)
+      )
+        return status("Use 1 to 256 titles, each up to 512 characters.", true);
+      if (!Number.isInteger(slots) || slots < 1 || slots > 128)
+        return status("Choose 1 to 128 review slots.", true);
+      if (!request) {
+        const tickets = lines.map((title, i) => ({
+          title,
+          key: "Q" + String(i + 1).padStart(3, "0"),
+        }));
+        request = {
+          batch: crypto.randomUUID(),
+          capacity: Math.min(slots, lines.length),
+          tickets,
+        };
+        subjects = new Map(tickets.map((t) => [t.key, t.title]));
+      }
+      lock(true);
+      status("Searching the archive…");
+      try {
+        batch = await api("batches", request);
+        display();
+      } catch (e) {
+        status(e.message, true);
+      } finally {
+        lock(false);
+      }
+    };
+    (async () => {
+      try {
+        const [info, data] = await Promise.all([api("metrics"), api("sample")]);
+        el("collection").textContent = info.collection + " / Local review";
+        el("policy").textContent =
+          "A score gap of " +
+          info.floor.toFixed(6) +
+          " or more between the top two results qualifies for review. The gap measures how far the first result leads the second.";
+        examples = data.titles;
+        el("sample").disabled = busy || !examples.length;
+      } catch (e) {
+        status(e.message, true);
+      }
+    })();
+  </script>
+</html>

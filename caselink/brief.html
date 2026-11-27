@@ -1,0 +1,423 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="color-scheme" content="light" />
+    <title>Case Link · Review capacity</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      :root {
+        --ink: #162e29;
+        --mute: #53675f;
+        --edge: #d2dcd4;
+        --light: #f7f8f4;
+        --accent: #0e684f;
+      }
+      body {
+        margin: 0;
+        color: var(--ink);
+        background: var(--light);
+        font:
+          16px/1.48 system-ui,
+          sans-serif;
+        font-variant-numeric: tabular-nums;
+      }
+      .wrap {
+        max-width: 1070px;
+        margin: auto;
+        padding: 0 32px;
+      }
+      header {
+        background: var(--ink);
+        color: white;
+      }
+      header .wrap {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding-block: 16px;
+      }
+      .kicker {
+        font:
+          600 12px/1.4 Consolas,
+          monospace;
+        letter-spacing: 1.4px;
+        text-transform: uppercase;
+      }
+      header .kicker {
+        color: #b8e1ce;
+      }
+      h1 {
+        font:
+          normal clamp(32px, 4.2vw, 48px) / 1.05 Georgia,
+          serif;
+        letter-spacing: -1.2px;
+        margin: 34px 0 10px;
+      }
+      p {
+        margin: 0 0 12px;
+      }
+      .sub {
+        color: var(--mute);
+        max-width: 76ch;
+      }
+      .controls {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 14px 38px;
+        margin: 25px 0 20px;
+      }
+      label,
+      legend {
+        font-size: 14px;
+        font-weight: 600;
+      }
+      fieldset {
+        border: 0;
+        margin: 0;
+        padding: 0;
+        min-width: 0;
+      }
+      legend {
+        float: left;
+        margin: 8px 12px 0 0;
+        padding: 0;
+      }
+      select,
+      button {
+        border: 1px solid #adbfb4;
+        border-radius: 7px;
+        background: white;
+        font: inherit;
+        color: var(--ink);
+        padding: 8px 15px;
+        cursor: pointer;
+      }
+      select {
+        margin-left: 10px;
+        font-size: 15px;
+      }
+      button {
+        font-size: 14px;
+        min-width: 55px;
+        font-weight: 600;
+      }
+      button[aria-pressed="true"] {
+        background: var(--ink);
+        border-color: var(--ink);
+        color: white;
+      }
+      :focus-visible {
+        outline: 3px solid #bb6232;
+        outline-offset: 3px;
+      }
+      .metrics {
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr;
+        gap: 0;
+        padding: 18px 0;
+        border-block: 1px solid var(--edge);
+        margin-bottom: 25px;
+      }
+      .measure {
+        padding: 2px 26px;
+        border-left: 1px solid var(--edge);
+      }
+      .measure:first-child {
+        padding-left: 0;
+        border-left: 0;
+      }
+      .measure span {
+        display: block;
+        font-size: 14px;
+        color: var(--mute);
+      }
+      .measure strong {
+        display: block;
+        font-size: 37px;
+        letter-spacing: -1px;
+        font-weight: 550;
+        line-height: 1.25;
+        margin-bottom: 3px;
+      }
+      .measure:last-child strong {
+        color: var(--accent);
+      }
+      .content {
+        display: grid;
+        grid-template-columns: 1.9fr 1fr;
+        gap: 20px;
+      }
+      section,
+      aside {
+        padding: 23px;
+        border: 1px solid var(--edge);
+        border-radius: 14px;
+        background: white;
+      }
+      h2 {
+        font-weight: 630;
+        font-size: 18px;
+        margin: 0 0 7px;
+        line-height: 1.3;
+      }
+      .small,
+      footer {
+        font-size: 14px;
+        color: var(--mute);
+      }
+      .line {
+        display: flex;
+        justify-content: space-between;
+        gap: 10px;
+        font-size: 14px;
+        margin: 16px 0 6px;
+      }
+      .track {
+        width: 100%;
+        background: #ebefeb;
+        height: 11px;
+        border-radius: 3px;
+        overflow: hidden;
+      }
+      .track i {
+        display: block;
+        background: #82968c;
+        height: 100%;
+      }
+      #gap .track i {
+        background: var(--accent);
+      }
+      #gap .line {
+        color: var(--accent);
+        font-weight: 650;
+      }
+      #local .track i {
+        background: #47647a;
+      }
+      aside {
+        background: #ebf3ed;
+        border-color: #cfe1d7;
+      }
+      aside h2 {
+        margin-top: 12px;
+      }
+      aside .kicker {
+        color: var(--accent);
+      }
+      aside p {
+        font-size: 15px;
+      }
+      #delta {
+        margin: 16px 0 0;
+        padding-top: 14px;
+        border-top: 1px solid #c5d8cd;
+      }
+      footer {
+        padding: 22px 0 30px;
+        max-width: 106ch;
+      }
+      @media (max-width: 750px) {
+        .wrap {
+          padding-inline: 17px;
+        }
+        .content {
+          grid-template-columns: 1fr;
+        }
+        .measure {
+          padding: 0 10px;
+        }
+        .measure strong {
+          font-size: 30px;
+        }
+        .measure span {
+          font-size: 13px;
+        }
+        .measure:last-child {
+          padding-right: 0;
+        }
+        select {
+          margin-left: 5px;
+        }
+        legend {
+          float: none;
+          margin: 0 0 6px;
+        }
+        .line {
+          flex-wrap: wrap;
+        }
+        section,
+        aside {
+          padding: 18px;
+        }
+      }
+      @media print {
+        body {
+          background: white;
+        }
+        header {
+          background: none;
+          color: var(--ink);
+        }
+        * {
+          print-color-adjust: exact;
+        }
+        .content {
+          grid-template-columns: 1.9fr 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="wrap">
+        <strong>Case Link</strong><span class="kicker">Offline evaluation</span>
+      </div>
+    </header>
+    <main class="wrap">
+      <h1>Which questions deserve a second look?</h1>
+      <p class="sub">
+        A reviewer can inspect one proposed link per question. Change the review
+        budget to see how many known duplicates each queue recovers.
+      </p>
+      <div class="controls">
+        <label
+          >Community
+          <select id="scope">
+            <option value="all">All six communities</option>
+            <option value="gis">GIS</option>
+            <option value="mathematica">Mathematica</option>
+            <option value="physics">Physics</option>
+            <option value="tex">TeX</option>
+            <option value="unix">Unix</option>
+            <option value="wordpress">WordPress</option>
+          </select></label
+        >
+        <fieldset id="budget">
+          <legend>Share reviewed</legend>
+          <button aria-pressed="false" value="1">1%</button>
+          <button aria-pressed="true" value="5">5%</button>
+          <button aria-pressed="false" value="10">10%</button>
+          <button aria-pressed="false" value="20">20%</button>
+        </fieldset>
+      </div>
+      <div id="report" aria-live="polite" aria-atomic="true">
+        <div class="metrics">
+          <div class="measure">
+            <strong id="volume"></strong><span>Incoming questions</span>
+          </div>
+          <div class="measure">
+            <strong id="capacity"></strong><span>Review slots</span>
+          </div>
+          <div class="measure">
+            <strong id="lift"></strong><span>Change vs. top similarity</span>
+          </div>
+        </div>
+        <div class="content">
+          <section>
+            <h2>Known matches per review queue</h2>
+            <p class="small">
+              Bar length shows the share of slots that recover a labelled link.
+            </p>
+            <div id="bars"></div>
+          </section>
+          <aside>
+            <span class="kicker">Decision</span>
+            <h2>Keep a human in the loop</h2>
+            <p id="interpretation"></p>
+            <p id="delta"></p>
+          </aside>
+        </div>
+      </div>
+      <footer>
+        <p>
+          <strong>Reading the results.</strong> The three semantic queues
+          propose the same BGE match for each title. Only the order changes. The
+          gap compares first and second place. The neighbourhood method
+          subtracts the average of ranks two through eight. BM25 uses keyword
+          matches for retrieval and priority.
+        </p>
+        <p>
+          <strong>Scope.</strong> Held-out CQADupStack communities. Each
+          question has a recorded duplicate. Capacity rounds down separately in
+          each community. Counts describe offline link recovery. A support pilot
+          still needs evidence about handling time, review quality and how often
+          an appropriate link exists.
+        </p>
+      </footer>
+    </main>
+    <script>
+      const results = __RESULTS__;
+      const get = (id) => document.getElementById(id);
+      const methods = [
+        ["raw", "Top similarity"],
+        ["gap", "Gap to second place"],
+        ["local", "Gap to neighbourhood"],
+        ["lexical", "BM25"],
+      ];
+      for (const [key, label] of methods) {
+        const line = document.createElement("div");
+        line.id = key;
+        line.innerHTML =
+          '<div class="line"><span></span><strong></strong></div><div class="track" aria-hidden="true"><i></i></div>';
+        line.querySelector("span").textContent = label;
+        get("bars").append(line);
+      }
+      const buttons = Array.from(document.querySelectorAll("#budget button"));
+      const fmt = (n) => n.toLocaleString("en-GB");
+      function update() {
+        const data = results[get("scope").value],
+          budget = buttons.find(
+            (b) => b.getAttribute("aria-pressed") === "true",
+          ).value;
+        const count = (k) => data[k + "_" + budget];
+        const n = count("slots"),
+          extra = count("gap") - count("raw"),
+          diff = count("local") - count("gap");
+        get("volume").textContent = fmt(data.queries);
+        get("capacity").textContent = fmt(n);
+        get("lift").textContent = (extra > 0 ? "+" : "") + fmt(extra);
+        for (const [k] of methods) {
+          const v = count(k),
+            percent = ((100 * v) / n).toFixed(1) + "%";
+          get(k).querySelector("strong").textContent =
+            fmt(v) + " / " + fmt(n) + "  ·  " + percent;
+          get(k).querySelector("i").style.width = percent;
+        }
+        get("interpretation").textContent =
+          "The gap queue finds " +
+          fmt(count("gap")) +
+          (count("gap") === 1 ? " labelled link. " : " labelled links. ") +
+          fmt(n - count("gap")) +
+          (n - count("gap") === 1 ? " suggestion lacks" : " suggestions lack") +
+          " a matching label. Review the evidence before taking action.";
+        const comparison =
+          diff === 0
+            ? "matches the gap queue"
+            : "recovers " +
+              fmt(Math.abs(diff)) +
+              (Math.abs(diff) === 1 ? " link" : " links") +
+              (diff > 0 ? " more" : " fewer") +
+              " than the gap queue";
+        get("delta").textContent =
+          "At this budget the neighbourhood method " +
+          comparison +
+          ". Test both on incoming traffic before choosing one.";
+      }
+      buttons.forEach((b) =>
+        b.addEventListener("click", () => {
+          buttons.forEach((i) =>
+            i.setAttribute("aria-pressed", String(i === b)),
+          );
+          update();
+        }),
+      );
+      get("scope").addEventListener("change", update);
+      update();
+    </script>
+  </body>
+</html>

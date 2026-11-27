@@ -1,0 +1,73 @@
+{
+  "total": {
+    "queries": 7247,
+    "batches": 60,
+    "identical_retries": 60,
+    "capacity": 337,
+    "suggestions": 298,
+    "link_hits": 208,
+    "stale_reviews_rejected": 6
+  },
+  "by_community": {
+    "gis": {
+      "queries": 885,
+      "batches": 7,
+      "identical_retries": 7,
+      "capacity": 41,
+      "suggestions": 37,
+      "link_hits": 24,
+      "stale_reviews_rejected": 1
+    },
+    "mathematica": {
+      "queries": 804,
+      "batches": 7,
+      "identical_retries": 7,
+      "capacity": 37,
+      "suggestions": 28,
+      "link_hits": 16,
+      "stale_reviews_rejected": 1
+    },
+    "physics": {
+      "queries": 1039,
+      "batches": 9,
+      "identical_retries": 9,
+      "capacity": 48,
+      "suggestions": 48,
+      "link_hits": 41,
+      "stale_reviews_rejected": 1
+    },
+    "tex": {
+      "queries": 2906,
+      "batches": 23,
+      "identical_retries": 23,
+      "capacity": 136,
+      "suggestions": 115,
+      "link_hits": 67,
+      "stale_reviews_rejected": 1
+    },
+    "unix": {
+      "queries": 1072,
+      "batches": 9,
+      "identical_retries": 9,
+      "capacity": 50,
+      "suggestions": 50,
+      "link_hits": 45,
+      "stale_reviews_rejected": 1
+    },
+    "wordpress": {
+      "queries": 541,
+      "batches": 5,
+      "identical_retries": 5,
+      "capacity": 25,
+      "suggestions": 20,
+      "link_hits": 15,
+      "stale_reviews_rejected": 1
+    }
+  },
+  "max_batch": 128,
+  "device": "cuda",
+  "first_post_ms": {
+    "p50": 211.0,
+    "p95": 266.8
+  }
+}

@@ -28,9 +28,9 @@ MANIFEST = Path(__file__).with_name("checksums.json")
 
 
 def sources(kind: str):
-    if kind in {"all", "data"}:
+    if kind in {"all", "data", "demo"}:
         base = "https://huggingface.co/datasets/BeIR"
-        for domain in ALL:
+        for domain in ("wordpress",) if kind == "demo" else ALL:
             for part in ("queries", "corpus"):
                 path = f"{domain}/{part}/{part}-00000-of-00001.parquet"
                 yield (
@@ -41,11 +41,13 @@ def sources(kind: str):
                 f"{base}/cqadupstack-qrels/resolve/{QRELS_REV}/{domain}/test.tsv",
                 DATA / domain / "links.tsv",
             )
-    if kind in {"all", "models"}:
+    if kind in {"all", "models", "demo", "encoder"}:
         for model, rev, folder in [
             ("BAAI/bge-small-en-v1.5", ENC_REV, MODEL),
             ("cross-encoder/quora-distilroberta-base", CE_REV, SCORER),
         ]:
+            if folder == SCORER and kind in {"demo", "encoder"}:
+                continue
             files = (
                 MODEL_FILES
                 if folder == MODEL
@@ -95,7 +97,10 @@ def download(pair, checksums):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
-        "kind", nargs="?", default="all", choices=["all", "models", "data"]
+        "kind",
+        nargs="?",
+        default="all",
+        choices=["all", "models", "data", "demo", "encoder"],
     )
     args = parser.parse_args()
     checksums = json.loads(MANIFEST.read_text(encoding="utf-8"))

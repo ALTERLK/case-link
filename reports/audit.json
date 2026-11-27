@@ -1,0 +1,88 @@
+{
+  "total": {
+    "slots_5": 360,
+    "raw_5": 197,
+    "gap_5": 239,
+    "shared_slots": 181,
+    "shared_hits": 138,
+    "replaced_slots": 179,
+    "hits_out": 59,
+    "hits_in": 101,
+    "queries": 7247,
+    "bge_hit1": 1245
+  },
+  "by_community": {
+    "gis": {
+      "slots_5": 44,
+      "raw_5": 26,
+      "gap_5": 27,
+      "shared_slots": 17,
+      "shared_hits": 15,
+      "replaced_slots": 27,
+      "hits_out": 11,
+      "hits_in": 12,
+      "queries": 885,
+      "bge_hit1": 165
+    },
+    "mathematica": {
+      "slots_5": 40,
+      "raw_5": 16,
+      "gap_5": 19,
+      "shared_slots": 18,
+      "shared_hits": 9,
+      "replaced_slots": 22,
+      "hits_out": 7,
+      "hits_in": 10,
+      "queries": 804,
+      "bge_hit1": 116
+    },
+    "physics": {
+      "slots_5": 51,
+      "raw_5": 43,
+      "gap_5": 45,
+      "shared_slots": 32,
+      "shared_hits": 29,
+      "replaced_slots": 19,
+      "hits_out": 14,
+      "hits_in": 16,
+      "queries": 1039,
+      "bge_hit1": 269
+    },
+    "tex": {
+      "slots_5": 145,
+      "raw_5": 58,
+      "gap_5": 81,
+      "shared_slots": 68,
+      "shared_hits": 45,
+      "replaced_slots": 77,
+      "hits_out": 13,
+      "hits_in": 36,
+      "queries": 2906,
+      "bge_hit1": 380
+    },
+    "unix": {
+      "slots_5": 53,
+      "raw_5": 41,
+      "gap_5": 49,
+      "shared_slots": 33,
+      "shared_hits": 30,
+      "replaced_slots": 20,
+      "hits_out": 11,
+      "hits_in": 19,
+      "queries": 1072,
+      "bge_hit1": 225
+    },
+    "wordpress": {
+      "slots_5": 27,
+      "raw_5": 13,
+      "gap_5": 18,
+      "shared_slots": 13,
+      "shared_hits": 10,
+      "replaced_slots": 14,
+      "hits_out": 3,
+      "hits_in": 8,
+      "queries": 541,
+      "bge_hit1": 90
+    }
+  }
+}
