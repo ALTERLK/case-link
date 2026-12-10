@@ -1,0 +1,23 @@
+{
+  "features": [
+    "title_similarity",
+    "body_similarity",
+    "title_to_body",
+    "body_to_title",
+    "title_overlap",
+    "version_conflict",
+    "code_overlap"
+  ],
+  "model": {
+    "intercept": -11.115117258994928,
+    "weights": [
+      5.441812849603492,
+      5.452332490920683,
+      1.746083793185013,
+      1.1796640869855641,
+      0.05887611250173612,
+      -0.15691346587253704,
+      1.8813709980748303
+    ]
+  }
+}

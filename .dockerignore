@@ -1,0 +1,21 @@
+# Allow-list code and committed aggregate results. Never send the whole checkout.
+**
+!requirements-core.txt
+!requirements-dev.txt
+!requirements.txt
+!caselink/
+caselink/**
+!caselink/*.py
+!caselink/*.html
+!caselink/checksums.json
+!caselink/policy.json
+!caselink/context_policy.json
+!reports/
+reports/**
+!reports/*.json
+!scripts/
+scripts/**
+!scripts/ci_check.py
+!tests/
+tests/**
+!tests/*.py

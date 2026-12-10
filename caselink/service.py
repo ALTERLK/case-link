@@ -10,6 +10,7 @@ import json
 from pathlib import Path
 import sqlite3
 from threading import Lock
+from weakref import WeakValueDictionary
 
 import numpy as np
 
@@ -138,6 +139,10 @@ class Queue:
         self.name = name
         self.matcher = matcher
         self.path = path
+        # Lifetime follows active callers only. Unrelated keys never wait on
+        # another batch's model run at this boundary. SQLite remains authoritative.
+        self._inflight = WeakValueDictionary()
+        self._guard = Lock()
         path.parent.mkdir(parents=True, exist_ok=True)
         signature = f"{name}/{fingerprint(matcher.archive)}/{POLICY}/{matcher.floor}"
         with self.connection() as db:
@@ -212,6 +217,17 @@ class Queue:
             return result
 
     def submit(self, batch: str, tickets: list[Ticket], capacity: int):
+        # Followers re-read durable state instead of reusing an uncommitted
+        # prediction. The leader may fail and the reference may be withdrawn.
+        with self._guard:
+            lock = self._inflight.get(batch)
+            if lock is None:
+                lock = Lock()
+                self._inflight[batch] = lock
+        with lock:
+            return self._submit(batch, tickets, capacity)
+
+    def _submit(self, batch: str, tickets: list[Ticket], capacity: int):
         if (
             not tickets
             or len({t.key for t in tickets}) != len(tickets)

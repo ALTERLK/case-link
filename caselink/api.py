@@ -3,17 +3,20 @@
 from __future__ import annotations
 
 from pathlib import Path
+from time import perf_counter
 from typing import Annotated, Literal
 from uuid import uuid4
 
 from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
-from fastapi.responses import HTMLResponse, JSONResponse
+from fastapi.responses import HTMLResponse, JSONResponse, PlainTextResponse
 from pydantic import BaseModel, ConfigDict, Field, StringConstraints, model_validator
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 
 from .brief import render
+from .evidence import render as render_evidence
 from .service import Conflict, Missing, Queue, Ticket, Unavailable
+from .telemetry import Readiness, Telemetry
 
 Key = Annotated[str, StringConstraints(pattern=r"^[A-Za-z0-9][A-Za-z0-9_.-]{0,63}$")]
 Title = Annotated[
@@ -62,10 +65,24 @@ def app_for(queue: Queue, sample: list[str] | None = None) -> FastAPI:
 
     @app.middleware("http")
     async def boundary(request: Request, call_next):
+        start = perf_counter()
         origin = request.headers.get("origin")
         if origin and origin.rstrip("/") != str(request.base_url).rstrip("/"):
-            return JSONResponse({"detail": "Local requests only"}, status_code=403)
-        response = await call_next(request)
+            response = JSONResponse({"detail": "Local requests only"}, status_code=403)
+        else:
+            try:
+                response = await call_next(request)
+            except Exception:
+                # Avoid reflecting unexpected storage, inference or template details.
+                response = JSONResponse(
+                    {"detail": "Internal server error"}, status_code=500
+                )
+        telemetry.observe(
+            request.method,
+            getattr(request.scope.get("route"), "path", None),
+            response.status_code,
+            perf_counter() - start,
+        )
         response.headers["Cache-Control"] = "no-store"
         response.headers["X-Request-ID"] = uuid4().hex
         return response
@@ -107,6 +124,26 @@ def app_for(queue: Queue, sample: list[str] | None = None) -> FastAPI:
     def study():
         return render()
 
+    @app.get("/evidence", response_class=HTMLResponse, include_in_schema=False)
+    def evidence():
+        return render_evidence()
+
+    @app.get("/healthz")
+    def health():
+        return {"status": "ok"}
+
+    @app.get("/readyz", responses={503: {"description": "Queue unavailable"}})
+    def ready():
+        if not probe.ready():
+            return JSONResponse({"status": "unavailable"}, status_code=503)
+        return {"status": "ready"}
+
+    @app.get("/metrics", response_class=PlainTextResponse)
+    def scrape():
+        return PlainTextResponse(
+            telemetry.render(), media_type="text/plain; version=0.0.4; charset=utf-8"
+        )
+
     @app.get("/v1/sample")
     def examples():
         return {"titles": sample or []}
@@ -133,4 +170,6 @@ def app_for(queue: Queue, sample: list[str] | None = None) -> FastAPI:
     def retire(item: Removal):
         return queue.retire(item.source)
 
+    probe = Readiness(queue)
+    telemetry = Telemetry({route.path for route in app.routes})
     return app

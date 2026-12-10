@@ -104,12 +104,44 @@ def test_snapshot_guard(tmp_path):
 
 
 def test_concurrent_requests_commit_only_once(tmp_path):
-    q = make(tmp_path)
+    calls = []
+
+    def counted(titles):
+        calls.append(len(titles))
+        return model(titles)
+
+    q = make(tmp_path, counted)
     with ThreadPoolExecutor(8) as workers:
         results = list(workers.map(lambda _: q.submit("a", BATCH, 1), range(24)))
     assert results == [results[0]] * len(results)
+    assert calls == [2]
+    assert not q._inflight
     assert q.metrics()["batches"] == 1
     assert sum(q.metrics()["decisions"].values()) == 2
+
+
+def test_failed_leader_does_not_poison_retries(tmp_path):
+    started, release = Event(), Event()
+    calls = []
+
+    def flaky(titles):
+        calls.append(len(titles))
+        if len(calls) == 1:
+            started.set()
+            assert release.wait(5)
+            raise RuntimeError("transient")
+        return model(titles)
+
+    q = make(tmp_path, flaky)
+    with ThreadPoolExecutor(3) as pool:
+        first = pool.submit(q.submit, "k", BATCH, 1)
+        assert started.wait(5)
+        follow = pool.submit(q.submit, "k", BATCH, 1)
+        release.set()
+        with pytest.raises(Unavailable):
+            first.result(timeout=5)
+        assert follow.result(timeout=5) == q.get("k")
+    assert calls == [2, 2] and q.metrics()["batches"] == 1
 
 
 def test_conflicting_votes_are_serialized(tmp_path):

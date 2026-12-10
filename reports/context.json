@@ -1,0 +1,185 @@
+{
+  "dev_queries": 200,
+  "test_queries": 200,
+  "test_pairs": 4000,
+  "empty_pools": 14,
+  "test_relevant_pairs": 1078,
+  "same_candidates_as_dev": 270,
+  "measures": {
+    "lucene": {
+      "top1": 100,
+      "map_answerable": 0.55989,
+      "25": {
+        "useful": 32,
+        "empty_pool_shown": 1,
+        "reviews": 50
+      },
+      "50": {
+        "useful": 58,
+        "empty_pool_shown": 4,
+        "reviews": 100
+      },
+      "75": {
+        "useful": 79,
+        "empty_pool_shown": 7,
+        "reviews": 150
+      }
+    },
+    "title": {
+      "top1": 129,
+      "map_answerable": 0.66937,
+      "25": {
+        "useful": 39,
+        "empty_pool_shown": 1,
+        "reviews": 50
+      },
+      "50": {
+        "useful": 76,
+        "empty_pool_shown": 2,
+        "reviews": 100
+      },
+      "75": {
+        "useful": 109,
+        "empty_pool_shown": 3,
+        "reviews": 150
+      }
+    },
+    "title_fit": {
+      "top1": 132,
+      "map_answerable": 0.67006,
+      "25": {
+        "useful": 39,
+        "empty_pool_shown": 2,
+        "reviews": 50
+      },
+      "50": {
+        "useful": 78,
+        "empty_pool_shown": 2,
+        "reviews": 100
+      },
+      "75": {
+        "useful": 111,
+        "empty_pool_shown": 3,
+        "reviews": 150
+      }
+    },
+    "cross": {
+      "top1": 109,
+      "map_answerable": 0.57062,
+      "25": {
+        "useful": 35,
+        "empty_pool_shown": 2,
+        "reviews": 50
+      },
+      "50": {
+        "useful": 66,
+        "empty_pool_shown": 2,
+        "reviews": 100
+      },
+      "75": {
+        "useful": 90,
+        "empty_pool_shown": 7,
+        "reviews": 150
+      }
+    },
+    "context": {
+      "top1": 139,
+      "map_answerable": 0.70845,
+      "25": {
+        "useful": 42,
+        "empty_pool_shown": 1,
+        "reviews": 50
+      },
+      "50": {
+        "useful": 84,
+        "empty_pool_shown": 1,
+        "reviews": 100
+      },
+      "75": {
+        "useful": 116,
+        "empty_pool_shown": 2,
+        "reviews": 150
+      }
+    },
+    "context_cross": {
+      "top1": 141,
+      "map_answerable": 0.70736,
+      "25": {
+        "useful": 44,
+        "empty_pool_shown": 1,
+        "reviews": 50
+      },
+      "50": {
+        "useful": 83,
+        "empty_pool_shown": 1,
+        "reviews": 100
+      },
+      "75": {
+        "useful": 117,
+        "empty_pool_shown": 2,
+        "reviews": 150
+      }
+    }
+  },
+  "paired_by_query": {
+    "context_vs_title": {
+      "gained": 24,
+      "lost": 14,
+      "delta_pp": 5.0,
+      "interval_pp": [
+        -1.0,
+        11.0
+      ]
+    },
+    "context_vs_title_fit": {
+      "gained": 23,
+      "lost": 16,
+      "delta_pp": 3.5,
+      "interval_pp": [
+        -2.5,
+        9.5
+      ]
+    },
+    "context_vs_lucene": {
+      "gained": 58,
+      "lost": 19,
+      "delta_pp": 19.5,
+      "interval_pp": [
+        11.5,
+        27.5
+      ]
+    },
+    "context_cross_vs_context": {
+      "gained": 9,
+      "lost": 7,
+      "delta_pp": 1.0,
+      "interval_pp": [
+        -3.0,
+        5.0
+      ]
+    }
+  },
+  "overlap": {
+    "pools_with_shared_candidate": 116,
+    "test_queries_in_dev_candidates": 10,
+    "reversed_pairs": 5,
+    "query_id_and_title_new": 190
+  },
+  "new_query_sensitivity": {
+    "lucene": 95,
+    "title": 122,
+    "title_fit": 125,
+    "cross": 104,
+    "context": 132,
+    "context_cross": 134
+  },
+  "threshold_check": {
+    "floor": 0.306577,
+    "suggested": 98,
+    "top1": 82,
+    "natural_empty": 14,
+    "natural_empty_suggested": 1,
+    "negative_only_pools": 193,
+    "negative_only_suggested": 43
+  }
+}

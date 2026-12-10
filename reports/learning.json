@@ -1,0 +1,235 @@
+{
+  "pair_training": {
+    "communities": [
+      "android",
+      "english",
+      "programmers",
+      "webmasters"
+    ],
+    "pairs": 36510,
+    "known_links": 2220
+  },
+  "review_training": {
+    "communities": [
+      "gaming",
+      "stats"
+    ],
+    "queries": 2247
+  },
+  "total": {
+    "queries": 7247,
+    "slots": 360,
+    "cosine": {
+      "hit1": 1245,
+      "queue_hits": 197
+    },
+    "gap": {
+      "hit1": 1245,
+      "queue_hits": 239
+    },
+    "cross": {
+      "hit1": 926,
+      "queue_hits": 134
+    },
+    "hybrid": {
+      "hit1": 1242,
+      "queue_hits": 229
+    },
+    "full": {
+      "hit1": 1253,
+      "queue_hits": 220
+    }
+  },
+  "shortlist_coverage": {
+    "by_community": {
+      "gis": 366,
+      "mathematica": 280,
+      "physics": 494,
+      "tex": 871,
+      "unix": 457,
+      "wordpress": 191
+    },
+    "queries_with_link": 2659,
+    "depth": 10
+  },
+  "communities": {
+    "gis": {
+      "queries": 885,
+      "slots": 44,
+      "cosine": {
+        "hit1": 165,
+        "queue_hits": 26
+      },
+      "gap": {
+        "hit1": 165,
+        "queue_hits": 27
+      },
+      "cross": {
+        "hit1": 126,
+        "queue_hits": 20
+      },
+      "hybrid": {
+        "hit1": 164,
+        "queue_hits": 30
+      },
+      "full": {
+        "hit1": 165,
+        "queue_hits": 29
+      }
+    },
+    "mathematica": {
+      "queries": 804,
+      "slots": 40,
+      "cosine": {
+        "hit1": 116,
+        "queue_hits": 16
+      },
+      "gap": {
+        "hit1": 116,
+        "queue_hits": 19
+      },
+      "cross": {
+        "hit1": 91,
+        "queue_hits": 9
+      },
+      "hybrid": {
+        "hit1": 115,
+        "queue_hits": 22
+      },
+      "full": {
+        "hit1": 117,
+        "queue_hits": 21
+      }
+    },
+    "physics": {
+      "queries": 1039,
+      "slots": 51,
+      "cosine": {
+        "hit1": 269,
+        "queue_hits": 43
+      },
+      "gap": {
+        "hit1": 269,
+        "queue_hits": 45
+      },
+      "cross": {
+        "hit1": 203,
+        "queue_hits": 27
+      },
+      "hybrid": {
+        "hit1": 270,
+        "queue_hits": 45
+      },
+      "full": {
+        "hit1": 270,
+        "queue_hits": 42
+      }
+    },
+    "tex": {
+      "queries": 2906,
+      "slots": 145,
+      "cosine": {
+        "hit1": 380,
+        "queue_hits": 58
+      },
+      "gap": {
+        "hit1": 380,
+        "queue_hits": 81
+      },
+      "cross": {
+        "hit1": 266,
+        "queue_hits": 37
+      },
+      "hybrid": {
+        "hit1": 378,
+        "queue_hits": 71
+      },
+      "full": {
+        "hit1": 383,
+        "queue_hits": 67
+      }
+    },
+    "unix": {
+      "queries": 1072,
+      "slots": 53,
+      "cosine": {
+        "hit1": 225,
+        "queue_hits": 41
+      },
+      "gap": {
+        "hit1": 225,
+        "queue_hits": 49
+      },
+      "cross": {
+        "hit1": 182,
+        "queue_hits": 29
+      },
+      "hybrid": {
+        "hit1": 225,
+        "queue_hits": 47
+      },
+      "full": {
+        "hit1": 227,
+        "queue_hits": 45
+      }
+    },
+    "wordpress": {
+      "queries": 541,
+      "slots": 27,
+      "cosine": {
+        "hit1": 90,
+        "queue_hits": 13
+      },
+      "gap": {
+        "hit1": 90,
+        "queue_hits": 18
+      },
+      "cross": {
+        "hit1": 58,
+        "queue_hits": 12
+      },
+      "hybrid": {
+        "hit1": 90,
+        "queue_hits": 14
+      },
+      "full": {
+        "hit1": 91,
+        "queue_hits": 16
+      }
+    }
+  },
+  "paired": [
+    {
+      "challenger": "hybrid",
+      "reference": "gap",
+      "gains": 9,
+      "losses": 12,
+      "hit1_delta": -3,
+      "hit1_pp_interval": [
+        -0.166,
+        0.083
+      ],
+      "queue_pp_interval": [
+        -6.944,
+        1.944
+      ],
+      "paired_draws": 5000
+    },
+    {
+      "challenger": "full",
+      "reference": "hybrid",
+      "gains": 16,
+      "losses": 5,
+      "hit1_delta": 11,
+      "hit1_pp_interval": [
+        0.028,
+        0.276
+      ],
+      "queue_pp_interval": [
+        -6.111,
+        1.111
+      ],
+      "paired_draws": 5000
+    }
+  ]
+}

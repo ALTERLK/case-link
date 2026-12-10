@@ -1,4 +1,4 @@
-"""Start the single-user workbench on loopback. No tracking or external writes."""
+"""Start the single-user workbench. Bind to loopback unless using a container."""
 
 from __future__ import annotations
 
@@ -56,6 +56,11 @@ def main():
     collection.add_argument("--repo", choices=REPOS)
     collection.add_argument("--archive", type=Path)
     parser.add_argument("--port", type=int, default=8765)
+    parser.add_argument(
+        "--container",
+        action="store_true",
+        help="Listen on all container interfaces. Publish only to host 127.0.0.1.",
+    )
     parser.add_argument("--device", choices=["cpu", "cuda"], default="cpu")
     parser.add_argument("--floor", type=float, default=DEFAULT_FLOOR)
     parser.add_argument("--database", type=Path)
@@ -73,7 +78,7 @@ def main():
     queue = create_queue(name, rows, TextModel(args.device), db, args.floor)
     uvicorn.run(
         app_for(queue, load(name, "queries").texts[:48] if args.community else None),
-        host="127.0.0.1",
+        host="0.0.0.0" if args.container else "127.0.0.1",
         port=args.port,
         access_log=False,
         proxy_headers=False,

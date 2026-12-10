@@ -1,0 +1,40 @@
+{
+  "repository": "openai/openai-agents-python",
+  "issues": 208,
+  "policies": [
+    "gap",
+    "context"
+  ],
+  "slots_each": 10,
+  "shared_queries": 2,
+  "shared_pairs": 2,
+  "controls": 8,
+  "eligible_skipped": 169,
+  "control_seed": 813,
+  "distinct_pairs": 26,
+  "query_days": 17,
+  "eligible_by_method": {
+    "cosine": 206,
+    "gap": 206,
+    "hybrid": 206,
+    "context": 185,
+    "lexical": 204,
+    "neighbours": 200
+  },
+  "status": "awaiting_review",
+  "device": "cpu",
+  "uses_body": true,
+  "source": "public REST snapshot",
+  "updated_since": "2026-11-22T00:00:00Z",
+  "collected_utc_day": "2026-12-22",
+  "pages": 9,
+  "pull_requests_skipped": 661,
+  "blocked_automatic_launch": true,
+  "independent_reviews_received": 0,
+  "checks": [
+    "bounded_initial_import",
+    "title_only_ballots_from_context_ranking",
+    "local_revision_recheck"
+  ],
+  "limitations": "Current text only. No customer pilot. Too few blocks for the default decision gate."
+}
