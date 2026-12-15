@@ -1,0 +1,33 @@
+name: Case Link checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  cpu:
+    name: Python 3.12 CPU
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - name: Check out source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Build test image
+        run: docker build --target checks -t case-link-checks .
+      - name: Run offline checks
+        run: >-
+          docker run --rm --network none --read-only
+          --tmpfs /tmp:mode=1777
+          --tmpfs /app/.work:uid=10001,gid=10001
+          case-link-checks
+      - name: Check runtime entry point
+        run: |
+          docker build --target runtime -t case-link .
+          docker run --rm --network none --read-only --tmpfs /tmp:mode=1777 case-link python -m caselink.serve --help
