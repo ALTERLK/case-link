@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src https://api.github.com; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <title>Case Link · Review a possible duplicate</title>
+  <meta name="description" content="Try a read-only issue review. Distinguish the same fix from useful context before suggesting a link.">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="preview.css">
+  <script type="module" src="preview.js"></script>
+</head>
+<body>
+  <header class="wrap">
+    <a class="brand" href="./" aria-label="Case Link home">
+      <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke-width="3.4" stroke-linecap="round">
+        <path d="M13 21H9A7 7 0 0 1 9 7h4M19 11h4a7 7 0 0 1 0 14h-4" stroke="currentColor"/>
+        <path d="m10 17 12-2" stroke="#16947e"/>
+      </svg>Case Link
+    </a>
+    <nav><a href="evidence.html">Evaluation</a><a href="https://github.com/ALTERLK/case-link" rel="noreferrer">GitHub ↗</a></nav>
+  </header>
+  <main class="wrap">
+    <div class="hero">
+      <div>
+        <p class="tag"><span class="dot"></span> Read-only review</p>
+        <h1>Would you link these issues?</h1>
+        <p class="lead">A similar title can hide a different fix. Review one suggestion and decide what a maintainer should see.</p>
+      </div>
+    </div>
+    <div class="switch" role="group" aria-label="Choose a source">
+      <button id="practice" aria-pressed="true">Practice</button>
+      <button id="public" aria-pressed="false">Public GitHub issues</button>
+    </div>
+    <noscript>Enable JavaScript to compare titles. No account or repository access is needed.</noscript>
+    <section id="intake" class="panel" hidden aria-labelledby="intake-title">
+      <p class="tag">Public repositories only</p>
+      <h2 id="intake-title">Try your issue queue</h2>
+      <form id="source-form">
+        <label for="repo">Repository</label>
+        <div class="row">
+          <input id="repo" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="owner/repository" required maxlength="140">
+          <button class="primary" id="load" type="submit">Find similar titles</button>
+        </div>
+        <p id="selection"></p>
+        <p class="note" id="intake-detail"></p>
+        <p class="note">Only use public material you are allowed to review. Loading makes anonymous requests directly to GitHub. Its API can return other fields, including bodies. Only the issue number, title, state and opening date are used for the review. Reload to clear your answers.</p>
+        <p role="status" id="notice"></p>
+      </form>
+    </section>
+    <section id="review" aria-label="Review one pair">
+      <div class="bar">
+        <div class="tag" id="source">Invented example</div>
+        <div id="position" aria-live="polite"></div>
+      </div>
+      <div class="pair panel">
+        <div class="ticket current">
+          <div class="meta"><span>Incoming issue</span><a id="new-link" rel="noreferrer" target="_blank" hidden></a></div>
+          <h2 id="new-title" tabindex="-1"></h2>
+          <div class="sub" id="new-sub"></div>
+        </div>
+        <div class="ticket older">
+          <div class="meta"><span>Earlier discussion</span><a id="old-link" rel="noreferrer" target="_blank" hidden></a></div>
+          <h2 id="old-title"></h2>
+          <div class="sub" id="old-sub"></div>
+        </div>
+      </div>
+      <div class="ask">
+        <h3>What would you do?</h3><span class="note">No action is sent to the repository.</span>
+      </div>
+      <div id="ratings" role="group" aria-label="Assess this suggestion">
+        <button data-key="same"><strong>Check as duplicate</strong><span>Likely the same fix</span></button>
+        <button data-key="related"><strong>Keep as context</strong><span>Useful, separate scope</span></button>
+        <button data-key="reject"><strong>Discard this link</strong><span>Would send me off track</span></button>
+        <button data-key="unsure"><strong>Need more detail</strong><span>Cannot tell yet</span></button>
+      </div>
+      <div class="bar steps">
+        <div>
+          <button id="prev" aria-label="Previous pair">← Back</button>
+          <button id="next">Next pair →</button>
+        </div>
+        <button id="finish" class="primary">Review feedback</button>
+      </div>
+      <p id="review-status" class="note" role="status"></p>
+    </section>
+    <section id="feedback" class="panel" hidden aria-labelledby="feedback-title">
+      <p class="tag">Optional feedback</p>
+      <h2 id="feedback-title" tabindex="-1">What would make this useful?</h2>
+      <p id="tally"></p>
+      <div class="questions">
+        <label>Your perspective
+          <select id="role">
+            <option value="skip">Prefer not to say</option>
+            <option value="maintainer">Project maintainer</option>
+            <option value="support">Support or issue triage</option>
+            <option value="contributor">Contributor</option>
+            <option value="visitor">Exploring</option>
+          </select>
+        </label>
+        <label>What did you review?
+          <select id="use">
+            <option value="skip">Prefer not to say</option>
+            <option value="practice">Invented examples</option>
+            <option value="explore">A public example</option>
+            <option value="history">Past work I know</option>
+            <option value="live">An issue I am handling</option>
+          </select>
+        </label>
+        <label>Biggest gap
+          <select id="gap">
+            <option value="skip">No comment</option>
+            <option value="version">Version or environment</option>
+            <option value="scope">Related but different scope</option>
+            <option value="cause">Root cause or actual fix</option>
+            <option value="history">Older issues missing</option>
+            <option value="noise">Too many weak matches</option>
+            <option value="effort">Extra work to check</option>
+            <option value="none">Nothing blocked me</option>
+          </select>
+        </label>
+        <label>Would you try it again?
+          <select id="return">
+            <option value="skip">Prefer not to say</option>
+            <option value="yes">Yes</option>
+            <option value="maybe">With a change</option>
+            <option value="no">No</option>
+          </select>
+        </label>
+      </div>
+      <label class="check"><input type="checkbox" id="consent">You may include my ratings in anonymous public totals.</label>
+      <p class="note">Sharing is voluntary. Kai Lim uses responses to improve Case Link. The summary contains no repo, issue text, IDs or timestamps. Private replies stay out of public reports unless you opt in. No identifying quotes.</p>
+      <textarea id="summary" readonly aria-label="Feedback summary" rows="5"></textarea>
+      <div class="actions">
+        <button id="copy" class="primary">Copy for a reply</button>
+        <a id="send" rel="noreferrer" target="_blank">Draft a public GitHub issue ↗</a>
+      </div>
+      <p role="status" id="sent"></p>
+      <p class="note">Paste the summary into your reply to the person who invited you. Or preview it on GitHub before publishing. A public issue shows your account and text to everyone. Keep names, issue details and private data out.</p>
+      <button id="resume">← Return to the pairs</button>
+    </section>
+    <details>
+      <summary>How does this work?</summary>
+      <p>Practice uses three invented examples. The public queue compares recent titles from one repository in this tab. It ranks earlier issues by shared terms and favours a clear lead over the runner-up. A link with a prepared shortlist loads only the specified public pairs.</p>
+      <p>You can inspect the original discussions. The page never posts, closes or labels an issue. It has no analytics, local database or automatic feedback submission. GitHub hosts the page and handles API requests under its <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" rel="noreferrer">privacy statement</a>.</p>
+      <p>These voluntary answers help improve the workflow. The <a href="https://github.com/ALTERLK/case-link/blob/main/docs/shadow.md">separate evaluation protocol</a> compares semantic models under a fixed review budget with independent reviewers.</p>
+    </details>
+  </main>
+  <footer class="wrap"><span>Case Link · Kai Lim</span><a href="https://github.com/ALTERLK/case-link/blob/main/docs/preview.md">Method &amp; limitations ↗</a></footer>
+</body>
+</html>

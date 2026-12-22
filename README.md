@@ -1,5 +1,7 @@
 # Case Link
 
+[**Try a review in your browser**](https://alterlk.github.io/case-link/) · [How feedback works](docs/preview.md)
+
 **Which support tickets deserve a second look when reviewers only have time for one in twenty?**
 
 Case Link finds an earlier discussion, budgets human attention and checks whether a proposed change is worth piloting. A read-only GitHub connector feeds two review queues. Independent reviewers see the titles without scores or method names. No code here posts comments, closes issues or makes a final decision for a reviewer.
@@ -19,6 +21,8 @@ Case Link finds an earlier discussion, budgets human attention and checks whethe
 A [chronological replay](reports/transfer.json) tested 5,630 public issues across eight SDK repositories. A separate [connector check](reports/intake.json) read 208 public issues and produced 26 distinct pairs for blind review. These are engineering tests. No customer adoption, ticket resolution or labour savings are inferred.
 
 ## Explore without an account
+
+Try one suggestion on an invented example or load issues from a public repository you know. The [browser preview](https://alterlk.github.io/case-link/) uses a local title search for recent issues. It can also display a selected shortlist. You decide whether to share feedback. No repository changes or sign-in are required to review.
 
 Open [docs/evidence.html](docs/evidence.html) locally after cloning. Everything the interactive report uses is embedded in the file. Switch budget, domain, model and replay depth. To try a ballot using invented tickets, install the core dependencies in a Python 3.12 environment and run the following command.
 
