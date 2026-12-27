@@ -18,7 +18,7 @@ The cutoff is a display heuristic. Short titles, shared templates, synonyms, lan
 
 ## What to send back
 
-Choose **Check as duplicate**, **Keep as context**, **Discard this link** or **Need more detail**. Change an answer or stop after one pair. The optional fields distinguish current work from past examples. The page prepares a short summary. Copy it to reply privately to the person who invited you, or inspect a draft public issue on the Case Link repository. The second option needs a GitHub account to submit and exposes your account and posted feedback publicly.
+Choose **Possible duplicate**, **Related context**, **Discard link** or **Need more detail**. Change an answer or stop after one pair. The optional fields distinguish current work from past examples. The page prepares a short summary. Copy it to reply privately to the person who invited you, or inspect a draft public issue on the Case Link repository. The second option needs a GitHub account to submit and exposes your account and posted feedback publicly.
 
 If you prefer, answer just one question in your own words. Which detail would change your next action? Please leave out names and raw ticket details.
 
@@ -34,9 +34,9 @@ For a follow-up, agree with the maintainer on the scope, baseline, review criter
 
 ## Review budget
 
-The green panel reads the held-out counts in [the evaluation](evidence.html).
-Choose a community and budget to compare the four queue rules. The headline
-is the difference between top-two gap and raw similarity. The bars show
+The review budget panel reads the held-out counts in [the evaluation](evidence.html).
+Choose a community and budget to compare the four queue rules. The line above
+the bars compares top-two gap with raw similarity. The bars show
 labelled first matches as a share of the available slots. Local decisions
 stay separate from this benchmark.
 
