@@ -1,10 +1,12 @@
 # Case Link
 
+**Your team can review one ticket in twenty. Which pairs would you put in front of them?**
+
 [**Try a review in your browser**](https://alterlk.github.io/case-link/) · [How feedback works](docs/preview.md)
 
-**Which support tickets deserve a second look when reviewers only have time for one in twenty?**
+Start with three fictional pairs, or enter a public GitHub repository to compare recent issue titles. You make the call. Case Link can read issues, but it cannot comment on them or close them.
 
-Case Link finds an earlier discussion, budgets human attention and checks whether a proposed change is worth piloting. A read-only GitHub connector feeds two review queues. Independent reviewers see the titles without scores or method names. No code here posts comments, closes issues or makes a final decision for a reviewer.
+The ranking experiment gave each method **360 reviews for 7,247 questions**. A simple rule that looked at the gap between the two best matches found 239 labelled links. The learned model found 220. The blind review queues hide scores and method names so reviewers can judge the suggestions themselves.
 
 [Decision memo](docs/results.md) · [Download the offline dashboard](https://github.com/ALTERLK/case-link/raw/refs/heads/main/docs/evidence.html) · [Run a shadow study](docs/shadow.md) · [Reproduce the results](docs/experiments.md)
 
