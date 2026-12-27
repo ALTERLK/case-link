@@ -58,7 +58,7 @@
         </div>
 
         <nav class="row navend">
-          <span class="quality"><span class="dot"></span>Read-only</span>
+          <span class="quality">Read-only</span>
           <button id="to-benchmark">Benchmark ↓</button>
           <a class="evidence" href="evidence.html" target="_blank" rel="noopener noreferrer">Evaluation</a>
           <a href="https://github.com/ALTERLK/case-link" target="_blank" rel="noopener noreferrer"
@@ -119,7 +119,7 @@
         </section>
         <section id="review" aria-labelledby="review-title" hidden>
           <div class="spread l-title">
-            <div class="eyebrow" id="source">Practice queue / Fictional issues</div>
+            <div id="source">Practice queue, invented issues</div>
             <div class="l-count" id="reviewed" role="status"></div>
           </div>
           <div class="spread l-h">
@@ -184,22 +184,7 @@
             </section>
             <section class="l-ticket">
               <div class="spread">
-                <span class="l-connect" aria-hidden="true"
-                  ><svg
-                    width="18"
-                    height="18"
-                    aria-hidden="true"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="1.8"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                  >
-                    <path
-                      d="M10 14a4 4 0 0 0 6 0l4-4a4 4 0 0 0-6-6l-2 2M14 10a4 4 0 0 0-6 0l-4 4a4 4 0 0 0 6 6l2-2"
-                    /></svg></span
-                ><span class="row"
+                <span class="row"
                   ><svg
                     width="16"
                     height="16"
@@ -441,7 +426,7 @@
       </div>
       <aside id="l-eval" aria-labelledby="bench-title">
         <div class="spread">
-          <div class="eyebrow">Offline benchmark</div>
+          <h2 id="bench-title" tabindex="-1">Links found within a review budget</h2>
           <button id="l-info" aria-label="About the benchmark">
             <svg
               width="18"
@@ -458,7 +443,6 @@
             </svg>
           </button>
         </div>
-        <h2 id="bench-title" tabindex="-1">How many links would you find?</h2>
         <div class="l-pop">
           <select id="l-data" aria-label="Community">
             <option value="all">All communities</option>
@@ -491,7 +475,7 @@
           </div>
         </div>
         <div class="l-gain" role="status" aria-atomic="true">
-          <strong id="gain"></strong><span id="comparison"></span>
+          <strong id="gain"></strong> <span id="comparison"></span>
         </div>
         <div class="l-bars">
           <div>

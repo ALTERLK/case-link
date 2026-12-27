@@ -104,7 +104,7 @@ function draw(focus = true) {
   const item = items[at];
   say(
     "source",
-    (mode === "practice" ? "Practice queue / Fictional issues" : modes[mode]) +
+    (mode === "practice" ? "Practice queue, invented issues" : modes[mode]) +
       (repo ? " · " + repo : "") +
       (mode === "recent" ? " · " + count + " issues" : ""),
   );
@@ -375,12 +375,13 @@ function renderBudget() {
       ? "← Restore previous selection"
       : $("l-data").value === "wordpress" && budget === "1"
         ? "← All communities at 5%"
-        : "Where raw wins · WordPress at 1% →",
+        : "Where raw similarity finds more: WordPress at 1%",
   );
-  say("gain", (extra > 0 ? "+" : "") + formatCount(Math.abs(extra)));
+  const size = Math.abs(extra);
+  say("gain", size ? formatCount(size) + (extra > 0 ? " more" : " fewer") : "The same number of");
   say(
     "comparison",
-    (extra < 0 ? "fewer" : extra > 0 ? "more" : "additional") + " labelled matches\nvs. raw similarity",
+    "labelled " + (size === 1 ? "match" : "matches") + (size ? " than" : " as") + " raw similarity",
   );
   for (const method of ["gap", "raw", "local", "lexical"]) {
     const bar = $("score-" + method);

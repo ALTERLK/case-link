@@ -4,120 +4,92 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
-<title>Case Link · Review decisions</title>
+<title>Case Link · Evaluation</title>
 <style>
-:root { color-scheme:light; --ink:#143831; --forest:#113c34; --light:#d6e9de; --paper:#f3f5ef; --mute:#526861; --line:#d9e0db; --accent:#00755d; --pale:#dcf0e7; --other:#ad6c24 }
+:root { color-scheme:light; --ink:#1c2229; --mute:#56616d; --line:#d4dae1; --soft:#f4f6f8; --accent:#1d5fb8; --accent-soft:#e8f0fb; --other:#a05a00 }
 * { box-sizing:border-box }
-body { margin:0; color:var(--ink); background:var(--paper); font:15px/1.45 "Segoe UI",Arial,sans-serif; font-variant-numeric:tabular-nums }
-header { background:var(--forest); color:white }
-.wrap { max-width:1180px; padding:0 clamp(16px,4vw,45px); margin:auto }
-a { color:var(--accent); font-weight:600; text-decoration-thickness:1px; text-underline-offset:3px }
-header a { color:var(--light) }
+body { margin:0; color:var(--ink); background:#fff; font:15px/1.5 "Segoe UI",Arial,sans-serif; font-variant-numeric:tabular-nums }
+.wrap { max-width:1120px; padding:0 clamp(16px,4vw,40px); margin:auto }
+a { color:var(--accent); text-underline-offset:3px }
+header { border-bottom:1px solid var(--line) }
 header .wrap, .brand, .row, .actions, .control, .choice, .notes, footer { display:flex; align-items:center; gap:12px; flex-wrap:wrap }
 header .wrap,.row,footer { justify-content:space-between }
-header .wrap { padding-block:15px }
-.brand strong { font-size:1.3rem; letter-spacing:-.04em }
-.brand span { color:var(--light); padding-left:14px; border-left:1px solid #ffffff50 }
-.brand svg { width:27px; height:27px }
-header a,.brand span,footer,.fine { font-size:.855rem }
-.hero { display:flex; align-items:center; justify-content:space-between; gap:14px; padding:24px 0 20px }
+header .wrap { padding-block:12px }
+.brand { gap:9px }
+.brand strong { font-size:1.1rem }
+.brand span,footer,.fine { color:var(--mute); font-size:.9rem }
+.brand svg { width:23px; height:23px }
 h1,h2,p { margin:0 }
-h1 { font: 400 clamp(2rem,3.3vw,2.75rem)/1.05 Georgia,serif; letter-spacing:-.04em }
-.hero p { color:var(--mute); margin-top:8px; font-size:.99rem }
-.status,.eyebrow,.n,.label { font:600 .76rem/1.35 Consolas,"Courier New",monospace; letter-spacing:.08em; text-transform:uppercase }
-.status { background:#fbebd6; color:#874612; padding:6px 12px; border-radius:14px; white-space:nowrap }
-nav { display:grid; grid-template-columns:repeat(3,1fr); gap:9px; margin-bottom:20px }
-button,select { font:inherit; color:inherit; cursor:pointer; background:white; border:1px solid var(--line); border-radius:7px; padding:8px 12px; line-height:1.3 }
-button:focus-visible,select:focus-visible,a:focus-visible,summary:focus-visible { outline:3px solid #be701a; outline-offset:3px }
-nav button { display:flex; align-items:center; gap:12px; text-align:left; padding:13px 17px }
-nav button:hover:not([aria-pressed=true]),.choice button:hover:not([aria-pressed=true]) { background:var(--pale) }
-nav button[aria-pressed=true] { background:var(--forest); color:white; border-color:var(--forest) }
-.n { color:var(--accent); background:var(--pale); border-radius:6px; padding:9px 7px; flex-shrink:0 }
-nav button[aria-pressed=true] .n { background:#ffffff1a; color:#abebd0 }
-nav strong { font-size:1rem; font-weight:600; display:block }
-nav small { display:block; color:var(--mute); margin-top:3px }
-nav button[aria-pressed=true] small { color:var(--light) }
-.row { margin-bottom:12px; min-height:40px }
-h2 { font-size:1.27rem; letter-spacing:-.025em; font-weight:600 }
-.control { gap:8px; font-size:.85rem; font-weight:600 }
+h1 { font-size:1.45rem; line-height:1.3; font-weight:600 }
+h2 { font-size:1.1rem; font-weight:600 }
+.hero { padding:22px 0 14px }
+.hero p { color:var(--mute); margin-top:4px }
+nav { display:flex; gap:22px; margin-bottom:18px; border-bottom:1px solid var(--line) }
+button,select { font:inherit; color:inherit; cursor:pointer; background:#fff; border:1px solid #a9b3be; border-radius:4px; padding:6px 11px; line-height:1.4 }
+button:focus-visible,select:focus-visible,a:focus-visible,summary:focus-visible { outline:2px solid var(--accent); outline-offset:2px }
+nav button { padding:6px 0 9px; margin-bottom:-1px; text-align:left; background:none; border:0; border-bottom:2px solid transparent; border-radius:0 }
+nav button[aria-pressed=true] { border-color:var(--accent) }
+nav button[aria-pressed=true] strong { color:var(--accent) }
+nav strong { font-weight:600; display:block }
+nav small { display:block; color:var(--mute); font-size:.85rem }
+.row { margin-bottom:12px; min-height:38px }
+.control { gap:8px; font-size:.9rem }
 .control>span { color:var(--mute) }
-.choice { gap:2px; background:#e0e7df; padding:3px; border-radius:8px }
-.choice button { border:none; border-radius:6px; padding:7px 11px; background:transparent }
-.choice button[aria-pressed=true] { background:white; box-shadow:0 1px 3px #183e3120 }
-select { max-width:230px; padding:8px 25px 8px 11px }
-.layout { display:grid; grid-template-columns:minmax(0,1.85fr) minmax(284px,1fr); gap:14px }
-.chart,aside { border-radius:11px; padding:22px clamp(17px,2vw,26px) }
-.chart { background:white; border:1px solid var(--line) }
-.eyebrow, .label { color:var(--mute) }
-.led { display:flex; align-items:baseline; justify-content:space-between; gap:8px; margin-bottom:16px }
-#unit { color:var(--mute); text-align:right; font-size:.85rem }
-#bars { display:grid; gap:12px; padding-block:3px 8px }
-.mark { display:grid; grid-template-columns:minmax(120px,1fr) minmax(88px,1.55fr) 39px 60px; gap:10px; align-items:center; min-height:23px }
-.mark span:first-child { color:var(--mute); line-height:1.15; font-size:.915rem }
-.mark.selected span:first-child { font-weight:700; color:var(--accent) }
-.mark.reference span:first-child { color:#915715; font-weight:600 }
+.choice { gap:0; border:1px solid #a9b3be; border-radius:4px }
+.choice button { border:0; border-radius:0; background:none }
+.choice button+button { border-left:1px solid var(--line) }
+.choice button:hover { background:var(--soft) }
+.choice button[aria-pressed=true] { color:var(--accent); background:var(--accent-soft); font-weight:600 }
+select { max-width:230px }
+.layout { display:grid; grid-template-columns:minmax(0,1.85fr) minmax(270px,1fr); gap:28px }
+.led { display:flex; align-items:baseline; justify-content:space-between; gap:8px; padding-bottom:8px; border-bottom:1px solid var(--line) }
+#basis,.label { font-weight:600 }
+#unit,#comparison { color:var(--mute); font-size:.9rem }
+#unit { text-align:right }
+.mark { display:grid; grid-template-columns:minmax(120px,1fr) minmax(88px,1.55fr) 44px 60px; gap:10px; align-items:center; min-height:36px; border-bottom:1px solid var(--line) }
+.mark.selected span:first-child { font-weight:600; color:var(--accent) }
+.mark.reference span:first-child { font-weight:600; color:var(--other) }
 .mark b,.rate { text-align:right }
-.rate { font-size:.86rem; color:var(--mute) }
-.track { height:11px; border-radius:3px; background:#edf1ef; position:relative }
-.track span { display:block; height:100%; border-radius:3px; background:#99b3ab }
+.mark b { font-weight:600 }
+.rate { color:var(--mute) }
+.track { height:9px; background:var(--soft) }
+.track span { display:block; height:100%; background:#a3aebb }
 .selected .track span { background:var(--accent) }
 .reference .track span { background:var(--other) }
-.fine { color:var(--mute); border-top:1px solid var(--line); padding-top:13px; margin-top:12px }
-#breakdown { display:grid; grid-template-columns:repeat(4,1fr); border-top:1px solid var(--line); padding-top:14px; gap:10px; margin-top:14px; font-size:.86rem; color:var(--mute) }
-#breakdown b { display:block; font-size:1.2rem; color:var(--ink); font-weight:600 }
-aside { background:var(--forest); color:#f3fbf4; display:flex; flex-direction:column; align-items:flex-start }
-aside .eyebrow { color:#acd7c6 }
-#metric { color:#b8f3d6; font-size:clamp(2.75rem,5vw,4rem); font-weight:500; line-height:1; letter-spacing:-.055em; margin:13px 0 7px }
-#headline { font-weight:600; font-size:1.05rem; line-height:1.3; margin-bottom:11px }
-#detail { color:#d4e5dc; font-size:.94rem; margin-bottom:18px }
-#guard { padding-top:12px; margin-top:auto; border-top:1px solid #ffffff35; color:#c5dfd3; font-size:.88rem; width:100% }
-.notes { align-items:flex-start; margin:16px 0; padding:0 2px; gap:24px }
+.fine { margin-top:10px }
+#breakdown { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin-top:14px; color:var(--mute); font-size:.9rem }
+#breakdown b { display:block; font-size:1.1rem; color:var(--ink); font-weight:600 }
+aside { padding-left:24px; border-left:1px solid var(--line) }
+#comparison { display:block }
+#metric { font-size:1.45rem; font-weight:600; line-height:1.4 }
+#headline { font-weight:600 }
+#detail { margin-top:10px }
+#guard { margin-top:10px; color:var(--mute); font-size:.9rem }
+.notes { align-items:flex-start; margin:24px 0 0; padding-top:16px; border-top:1px solid var(--line); gap:28px }
 .notes>div { flex:1; min-width:210px }
-.notes p { margin:4px 0 0; font-size:.94rem }
-.label { color:var(--accent) }
-details { margin-top:18px; border-block:1px solid #ccd7ce; padding:12px 0 }
-summary { cursor:pointer; font-size:.92rem; font-weight:600 }
+.notes p { margin-top:3px }
+details { margin-top:20px; border-block:1px solid var(--line); padding:12px 0 }
+summary { cursor:pointer }
 #method { margin:10px 0; max-width:92ch; color:var(--mute) }
-footer { padding:15px 0 24px; color:var(--mute) }
-footer a { color:var(--mute) }
+footer { padding:15px 0 24px }
 [hidden] {display:none!important}
 @media(max-width:930px) {
-  .layout { grid-template-columns:1fr }
-  aside { display:grid; grid-template-columns:minmax(110px,1fr) 2fr; column-gap:26px; align-items:center }
-  aside .eyebrow { grid-column:1/-1 }
-  #headline { grid-column:1; margin-bottom:6px }
-  #detail { grid-column:2; grid-row:2/4; margin:6px 0 }
-  #guard { grid-column:1/-1; margin-top:10px }
-  nav button { padding:12px; gap:8px }
-  .hero { flex-wrap:wrap }
+  .layout { grid-template-columns:1fr; gap:18px }
+  aside { padding:14px 0 0; border-left:0; border-top:1px solid var(--line) }
 }
 @media(max-width:650px) {
-  header .wrap { padding-block:12px }
   .brand span,nav small { display:none }
-  .hero { padding-block:18px }
-  nav { gap:6px; margin-bottom:15px }
-  nav button { display:block; padding:10px }
-  nav strong { font-size:.88rem }
-  .n { display:block; background:none!important; padding:0 0 4px }
-  .control>span { font-size:.8rem }
+  nav { gap:16px }
   .actions { gap:8px }
-  .control { gap:5px }
-  .choice button { padding:7px 9px }
-  .mark { grid-template-columns:minmax(100px,1.4fr) minmax(40px,1fr) 33px 49px; gap:6px }
-  .mark span:first-child { font-size:.85rem }
-  .chart,aside { padding:17px 14px }
-  .rate { font-size:.8rem }
-  .led { align-items:center }
-  #bars { gap:14px }
-  aside { display:block }
-  #metric { margin:10px 0; display:block }
+  .choice button { padding:6px 9px }
+  .mark { grid-template-columns:minmax(100px,1.4fr) minmax(40px,1fr) 36px 52px; gap:6px }
+  .mark span:first-child,.rate { font-size:.9rem }
   #breakdown { grid-template-columns:repeat(2,1fr) }
-  .notes { gap:13px }
+  .notes { gap:14px }
 }
 @media print {
-  body { background:white }
   header,nav,.actions { display:none }
-  body, .track, aside { print-color-adjust:exact }
+  body,.track { print-color-adjust:exact }
 }
 </style>
 </head>
@@ -125,22 +97,21 @@ footer a { color:var(--mute) }
 <header>
  <div class="wrap">
   <div class="brand">
-    <svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="#a6eacb" stroke-width="3.2" stroke-linecap="round">
+    <svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="#1d5fb8" stroke-width="3.2" stroke-linecap="round">
       <path d="M11 9H9a7 7 0 0 0 0 14h5a7 7 0 0 0 7-7M21 23h2a7 7 0 0 0 0-14h-5a7 7 0 0 0-7 7"/>
     </svg>
-    <strong>Case Link</strong><span>Review decisions</span>
+    <strong>Case Link</strong><span>Evaluation</span>
   </div>
   <a href="https://github.com/ALTERLK/case-link">View repository ↗</a>
  </div>
 </header>
 <main class="wrap">
- <div class="hero"><div><h1>Which links deserve a review?</h1>
- <p>Compare routing rules, test richer context and check whether matches survive a chronological replay.</p></div>
- <span class="status">Offline · Shadow only</span></div>
+ <div class="hero"><h1>Offline evaluation of the link suggestions</h1>
+ <p>Queue rules at a fixed review budget, titles with and without the body, and a replay in time order. No result comes from live use.</p></div>
  <nav aria-label="Experiment">
-  <button data-view="queue" aria-pressed="true"><span class="n">01</span><span><strong>Review budget</strong><small id="queue-note"></small></span></button>
-  <button data-view="context" aria-pressed="false"><span class="n">02</span><span><strong>Body context</strong><small id="context-note"></small></span></button>
-  <button data-view="sdk" aria-pressed="false"><span class="n">03</span><span><strong>SDK replay</strong><small id="sdk-note"></small></span></button>
+  <button data-view="queue" aria-pressed="true"><strong>Review budget</strong><small id="queue-note"></small></button>
+  <button data-view="context" aria-pressed="false"><strong>Body context</strong><small id="context-note"></small></button>
+  <button data-view="sdk" aria-pressed="false"><strong>SDK replay</strong><small id="sdk-note"></small></button>
  </nav>
  <div class="row">
   <h2 id="title"></h2>
@@ -166,11 +137,11 @@ footer a { color:var(--mute) }
  <noscript>This file needs JavaScript enabled to compare the local aggregates.</noscript>
  <section class="layout" aria-labelledby="title">
   <div class="chart">
-    <div class="led"><span id="basis" class="eyebrow"></span><span id="unit"></span></div>
+    <div class="led"><span id="basis"></span><span id="unit"></span></div>
     <div id="bars"></div><div id="breakdown" hidden></div><p id="caption" class="fine"></p>
   </div>
   <aside aria-live="polite" aria-atomic="true">
-   <span class="eyebrow" id="comparison"></span>
+   <span id="comparison"></span>
    <strong id="metric"></strong><p id="headline"></p><p id="detail"></p><p id="guard"></p>
   </aside>
  </section>
@@ -180,7 +151,7 @@ footer a { color:var(--mute) }
   <div><span class="label">Next check</span><p id="next"></p></div>
  </section>
  <details><summary>Method and audit trail</summary><p id="method"></p><div class="actions" id="reports"></div></details>
- <footer><span>Case Link · Public datasets · No live performance claims</span>
+ <footer><span>All figures come from public datasets.</span>
   <div class="actions"><a href="https://github.com/ALTERLK/case-link/blob/main/docs/pilot.md">Pilot plan ↗</a>
   <a href="https://github.com/ALTERLK/case-link/blob/main/docs/trial.md">Reviewer guide ↗</a></div>
  </footer>
@@ -257,8 +228,8 @@ function queue() {
   let guard=all?"Retrieving the right candidate and deciding when to show it are separate problems.":"Review one proposed link per chosen question.";
   if(step) guard="At "+step+"%, "+n(row.budgets[step].slots-counts.slots)+" extra slots recover "+n(row.budgets[step].gap-counts.gap)+" more labelled links under the gap rule.";
   describe({
-    title:"Which queue earns its slots?",
-    basis:all?"First choice · All queries":"Labelled links recovered",
+    title:"Links found by each queue rule",
+    basis:all?"First choice, all queries":"Labelled links recovered",
     unit:n(counts.slots)+(all?" questions":" slots / "+n(row.n)+" questions"),
     caption:all?"All questions get a suggestion. The neighbour rule also keeps the same dense candidate.": "Capacity rounds down within each community. "+(b===5?"Learned policies use the same budget.":"Learned queues were evaluated at 5% only."),
     comparison:"Top-two gap vs raw similarity",
@@ -278,7 +249,7 @@ function context() {
   chart(["context","title_fit","title","lucene","context_cross","cross"].map(k=>[k,value(k)]),budget,"context",ref);
   const crosses=pair.ci[0]<=0&&pair.ci[1]>=0;
   describe({
-    title:"Does the body help?",
+    title:"Titles with and without the body",
     basis:"Relevant first choices",
     unit:n(budget)+" of "+n(c.test_queries)+" pools selected",
     caption:"Ask Ubuntu supplies 20 candidates per question. "+(all?c.empty_pools+" pools have no labelled answer.":"The body model selects "+c.methods.context[b].empty_pool_shown+" of "+c.empty_pools+" pools without a labelled answer."),
@@ -301,7 +272,7 @@ function sdk() {
     [["Both correct",r.both_hit1],["Dense only",r.only_bge_hit1],["BM25 only",r.only_bm25_hit1],["Both miss",r.neither_hit1]]:
     [["Dense at 1",r.bge_hit1],["Dense at 2–5",a-r.bge_hit1],["BM25 at 1",r.bm25_hit1],["BM25 at 2–5",b-r.bm25_hit1]]);
   describe({
-    title:"Would it find the earlier issue?",
+    title:"Finding the earlier issue",
     basis:"Known target in top "+k,
     unit:n(total)+" eligible duplicates",
     caption:n(r.issues)+" issues → "+r.marked+" marked duplicates → "+total+" eligible. Excluded "+r.no_resolvable_same_repo_issue+" without a resolvable same-repository target and "+r.not_strictly_earlier+" without a strictly earlier one.",
