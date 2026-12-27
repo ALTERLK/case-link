@@ -8,11 +8,27 @@
       http-equiv="Content-Security-Policy"
       content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src https://api.github.com; base-uri 'none'; form-action 'none'; object-src 'none'"
     />
-    <title>Case Link · Review a possible duplicate</title>
+    <title>Case Link · Review possible duplicate GitHub issues</title>
     <meta
       name="description"
-      content="Try a read-only issue review. Distinguish the same fix from useful context before suggesting a link."
+      content="Compare three fictional issue pairs or load titles from a public GitHub repository. Decide whether two reports need the same fix without changing any issues."
     />
+    <link rel="canonical" href="https://alterlk.github.io/case-link/" />
+    <meta property="og:title" content="Case Link · Review possible duplicate GitHub issues" />
+    <meta
+      property="og:description"
+      content="Compare three fictional issue pairs or load titles from a public GitHub repository. Decide whether two reports need the same fix without changing any issues."
+    />
+    <meta property="og:url" content="https://alterlk.github.io/case-link/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="https://alterlk.github.io/case-link/social-preview.png" />
+    <meta
+      property="og:image:alt"
+      content="Two fictional tickets describe a CSV export and a monthly report that both omit records from the last day of a date range."
+    />
+    <meta property="og:image:width" content="1600" />
+    <meta property="og:image:height" content="900" />
+    <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href="data:," />
     <link rel="stylesheet" href="preview.css" />
     <script type="module" src="preview.js"></script>
@@ -65,9 +81,14 @@
     </header>
     <main class="inner l-layout">
       <div class="workspace">
-        <noscript
-          >Enable JavaScript to compare titles. No account or repository access is needed.</noscript
-        >
+        <noscript>
+          <div class="l-h"><h1>Spot duplicate issues</h1></div>
+          <p>
+            Decide whether two reports need the same fix or just share useful context.
+            Enable JavaScript to try three fictional pairs or compare public GitHub issues.
+            No sign-in is required.
+          </p>
+        </noscript>
         <section id="intake" class="panel" hidden aria-labelledby="intake-title">
           <p class="tag">Public repositories only</p>
           <h2 id="intake-title">Try your issue queue</h2>
@@ -487,8 +508,11 @@
           <div><span>BM25</span><progress aria-label="BM25" id="score-lexical"></progress><b></b></div>
         </div>
         <p>
-          <span id="finding"></span> The gap rule was chosen on a separate set. Your decisions do not
-          affect these results.
+          <span id="finding"><noscript>
+            With 360 reviews for 7,247 Stack Exchange questions, ranking by the gap between the two
+            best matches found 239 labelled links. Raw similarity found 197.
+          </noscript></span>
+          The gap rule was chosen on a separate set. Your decisions do not affect these results.
         </p>
         <button id="l-counter" hidden></button>
         <a href="evidence.html" target="_blank" rel="noopener noreferrer"

@@ -1186,3 +1186,15 @@ dialog header h2 {
     padding: 9px;
   }
 }
+@media (scripting: none) {
+  .switch,
+  #to-benchmark,
+  #to-review,
+  #l-info,
+  .l-pop,
+  .l-budget,
+  .l-gain,
+  .l-bars {
+    display: none;
+  }
+}
