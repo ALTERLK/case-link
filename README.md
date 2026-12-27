@@ -6,7 +6,7 @@
 
 Start with three fictional pairs, or enter a public GitHub repository to compare recent issue titles. You make the call. Case Link can read issues, but it cannot comment on them or close them.
 
-The ranking experiment gave each method **360 reviews for 7,247 questions**. A simple rule that looked at the gap between the two best matches found 239 labelled links. The learned model found 220. The blind review queues hide scores and method names so reviewers can judge the suggestions themselves.
+Adding a cross-encoder increased first-place matches from 1,242 to 1,253 across 7,247 questions. With time for just **360 reviews**, the same change cut the number of labelled links found from **229 to 220**. Sorting by the gap between the top two scores found 239. The blind review queues hide scores and method names so reviewers can judge the suggestions themselves.
 
 [Decision memo](docs/results.md) · [Download the offline dashboard](https://github.com/ALTERLK/case-link/raw/refs/heads/main/docs/evidence.html) · [Run a shadow study](docs/shadow.md) · [Reproduce the results](docs/experiments.md)
 
