@@ -6,12 +6,12 @@
   <style>
     :root {
       color-scheme: light;
-      --paper: #f7f7f4;
-      --line: #dedfd8;
-      --ink: #192e29;
-      --dim: #566761;
-      --active: #11624e;
-      --muted: #e3efe8;
+      --paper: #fff;
+      --line: #d4dae1;
+      --ink: #1c2229;
+      --dim: #56616d;
+      --active: #1d5fb8;
+      --muted: #f4f6f8;
     }
     * {
       box-sizing: border-box;
@@ -32,9 +32,9 @@
       color: inherit;
     }
     button {
-      border: 1px solid #c5cdc9;
-      border-radius: 7px;
-      padding: 9px 14px;
+      border: 1px solid #a9b3be;
+      border-radius: 4px;
+      padding: 8px 13px;
       background: white;
       cursor: pointer;
       font-weight: 600;
@@ -54,12 +54,12 @@
       color: white;
     }
     button.primary:hover:not(:disabled) {
-      background: #0c4838;
+      background: #174c93;
       color: white;
     }
     :focus-visible {
-      outline: 3px solid #b65b2e;
-      outline-offset: 3px;
+      outline: 2px solid var(--active);
+      outline-offset: 2px;
     }
     .wrap {
       max-width: 1190px;
@@ -67,8 +67,7 @@
       margin: auto;
     }
     header {
-      background: #162f2a;
-      color: #fff;
+      border-bottom: 1px solid var(--line);
     }
     header .wrap,
     .row,
@@ -79,18 +78,15 @@
       align-items: center;
     }
     header .wrap {
-      padding-block: 18px;
+      padding-block: 13px;
       justify-content: space-between;
     }
     .brand {
-      font-size: 19px;
+      font-size: 17px;
       font-weight: 650;
-      letter-spacing: -0.5px;
     }
     .badge {
-      background: #254940;
-      padding: 5px 10px;
-      border-radius: 6px;
+      color: var(--dim);
       font-size: 13px;
     }
     .mark {
@@ -108,7 +104,7 @@
       width: 15px;
       height: 9px;
       position: absolute;
-      border: 2px solid #b3ead6;
+      border: 2px solid var(--active);
       border-radius: 10px;
       transform: rotate(-36deg);
     }
@@ -120,19 +116,17 @@
       top: 1px;
     }
     h1 {
-      font:
-        normal clamp(34px, 4vw, 49px) / 1.12 Georgia,
-        serif;
-      letter-spacing: -1.6px;
-      margin: 36px 0 8px;
+      font-size: 23px;
+      font-weight: 600;
+      line-height: 1.3;
+      margin: 26px 0 6px;
     }
     p {
       margin: 0 0 16px;
     }
     h2 {
-      font-size: 19px;
-      font-weight: 650;
-      letter-spacing: -0.3px;
+      font-size: 17px;
+      font-weight: 600;
       margin: 0;
     }
     .small,
@@ -155,10 +149,9 @@
       margin-top: 27px;
     }
     .panel {
-      background: white;
       border: 1px solid var(--line);
-      border-radius: 13px;
-      padding: 22px;
+      border-radius: 4px;
+      padding: 18px;
     }
     label {
       font-weight: 600;
@@ -168,9 +161,9 @@
     textarea {
       display: block;
       resize: vertical;
-      background: #fafbf9;
-      border: 1px solid #c9d2cc;
-      border-radius: 8px;
+      background: #fff;
+      border: 1px solid #a9b3be;
+      border-radius: 4px;
       padding: 12px;
       width: 100%;
       height: 225px;
@@ -179,9 +172,9 @@
     }
     input {
       width: 70px;
-      border: 1px solid #c2ccc6;
+      border: 1px solid #a9b3be;
       padding: 7px 9px;
-      border-radius: 6px;
+      border-radius: 4px;
     }
     .row {
       justify-content: space-between;
@@ -225,17 +218,14 @@
       color: #ab3218;
     }
     .empty {
-      border: 1px dashed #bdcac3;
-      border-radius: 13px;
-      padding: 40px 26px;
-      text-align: left;
-      max-width: 700px;
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      padding: 18px;
     }
     .empty h3 {
-      font:
-        normal 26px/1.28 Georgia,
-        serif;
-      margin: 0 0 10px;
+      font-size: 16px;
+      font-weight: 600;
+      margin: 0 0 6px;
     }
     .empty p {
       margin: 0;
@@ -247,38 +237,28 @@
       overflow-wrap: anywhere;
     }
     .id {
-      font:
-        600 12px/1.4 Consolas,
-        monospace;
+      font-size: 13px;
       color: var(--dim);
-      letter-spacing: 0.5px;
-      text-transform: uppercase;
     }
     .subject {
-      font-size: 18px;
+      font-size: 17px;
       line-height: 1.4;
-      letter-spacing: -0.25px;
-      font-weight: 640;
-      margin: 9px 0 15px;
+      font-weight: 600;
+      margin: 6px 0 12px;
     }
     .suggestion {
-      border-left: 3px solid #448d74;
-      padding: 11px 13px;
-      margin-bottom: 15px;
-      background: #f0f6f2;
-      border-radius: 0 6px 6px 0;
+      padding: 10px 12px;
+      margin-bottom: 14px;
+      background: var(--muted);
+      border-radius: 4px;
     }
     .suggestion p {
       margin: 4px 0 0;
       font-size: 16px;
     }
     .gap {
-      font-weight: 600;
-      font-size: 12px;
-      background: var(--muted);
-      padding: 4px 9px;
-      border-radius: 5px;
-      color: #125541;
+      font-size: 13px;
+      color: var(--dim);
     }
     .verdict {
       color: var(--active);

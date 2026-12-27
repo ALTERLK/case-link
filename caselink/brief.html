@@ -10,11 +10,11 @@
         box-sizing: border-box;
       }
       :root {
-        --ink: #162e29;
-        --mute: #53675f;
-        --edge: #d2dcd4;
-        --light: #f7f8f4;
-        --accent: #0e684f;
+        --ink: #1c2229;
+        --mute: #56616d;
+        --edge: #d4dae1;
+        --light: #fff;
+        --accent: #1d5fb8;
       }
       body {
         margin: 0;
@@ -31,31 +31,23 @@
         padding: 0 32px;
       }
       header {
-        background: var(--ink);
-        color: white;
+        border-bottom: 1px solid var(--edge);
       }
       header .wrap {
         display: flex;
         align-items: center;
         justify-content: space-between;
-        padding-block: 16px;
+        padding-block: 13px;
       }
-      .kicker {
-        font:
-          600 12px/1.4 Consolas,
-          monospace;
-        letter-spacing: 1.4px;
-        text-transform: uppercase;
-      }
-      header .kicker {
-        color: #b8e1ce;
+      header span {
+        color: var(--mute);
+        font-size: 14px;
       }
       h1 {
-        font:
-          normal clamp(32px, 4.2vw, 48px) / 1.05 Georgia,
-          serif;
-        letter-spacing: -1.2px;
-        margin: 34px 0 10px;
+        font-size: 23px;
+        font-weight: 600;
+        line-height: 1.3;
+        margin: 26px 0 6px;
       }
       p {
         margin: 0 0 12px;
@@ -89,8 +81,8 @@
       }
       select,
       button {
-        border: 1px solid #adbfb4;
-        border-radius: 7px;
+        border: 1px solid #a9b3be;
+        border-radius: 4px;
         background: white;
         font: inherit;
         color: var(--ink);
@@ -107,13 +99,13 @@
         font-weight: 600;
       }
       button[aria-pressed="true"] {
-        background: var(--ink);
-        border-color: var(--ink);
-        color: white;
+        background: #e8f0fb;
+        border-color: var(--accent);
+        color: var(--accent);
       }
       :focus-visible {
-        outline: 3px solid #bb6232;
-        outline-offset: 3px;
+        outline: 2px solid var(--accent);
+        outline-offset: 2px;
       }
       .metrics {
         display: grid;
@@ -138,9 +130,8 @@
       }
       .measure strong {
         display: block;
-        font-size: 37px;
-        letter-spacing: -1px;
-        font-weight: 550;
+        font-size: 22px;
+        font-weight: 600;
         line-height: 1.25;
         margin-bottom: 3px;
       }
@@ -156,8 +147,7 @@
       aside {
         padding: 23px;
         border: 1px solid var(--edge);
-        border-radius: 14px;
-        background: white;
+        border-radius: 4px;
       }
       h2 {
         font-weight: 630;
@@ -179,14 +169,12 @@
       }
       .track {
         width: 100%;
-        background: #ebefeb;
-        height: 11px;
-        border-radius: 3px;
-        overflow: hidden;
+        background: #f4f6f8;
+        height: 10px;
       }
       .track i {
         display: block;
-        background: #82968c;
+        background: #a3aebb;
         height: 100%;
       }
       #gap .track i {
@@ -196,26 +184,13 @@
         color: var(--accent);
         font-weight: 650;
       }
-      #local .track i {
-        background: #47647a;
-      }
-      aside {
-        background: #ebf3ed;
-        border-color: #cfe1d7;
-      }
-      aside h2 {
-        margin-top: 12px;
-      }
-      aside .kicker {
-        color: var(--accent);
-      }
       aside p {
         font-size: 15px;
       }
       #delta {
         margin: 16px 0 0;
         padding-top: 14px;
-        border-top: 1px solid #c5d8cd;
+        border-top: 1px solid var(--edge);
       }
       footer {
         padding: 22px 0 30px;
@@ -232,7 +207,7 @@
           padding: 0 10px;
         }
         .measure strong {
-          font-size: 30px;
+          font-size: 20px;
         }
         .measure span {
           font-size: 13px;
@@ -256,13 +231,6 @@
         }
       }
       @media print {
-        body {
-          background: white;
-        }
-        header {
-          background: none;
-          color: var(--ink);
-        }
         * {
           print-color-adjust: exact;
         }
@@ -275,11 +243,11 @@
   <body>
     <header>
       <div class="wrap">
-        <strong>Case Link</strong><span class="kicker">Offline evaluation</span>
+        <strong>Case Link</strong><span>Offline evaluation</span>
       </div>
     </header>
     <main class="wrap">
-      <h1>Which questions deserve a second look?</h1>
+      <h1>Known duplicates found at each review budget</h1>
       <p class="sub">
         A reviewer can inspect one proposed link per question. Change the review
         budget to see how many known duplicates each queue recovers.
@@ -326,8 +294,7 @@
             <div id="bars"></div>
           </section>
           <aside>
-            <span class="kicker">Decision</span>
-            <h2>Keep a human in the loop</h2>
+            <h2>Gap queue</h2>
             <p id="interpretation"></p>
             <p id="delta"></p>
           </aside>
