@@ -32,6 +32,18 @@ Count voluntary responses separately from invitations. A relevant suggestion can
 
 For a follow-up, agree with the maintainer on the scope, baseline, review criteria, retention period and permitted reporting. Compare equivalent workloads including check time and missed cases. Keep personal details and raw responses outside source control.
 
+## Review budget
+
+The green panel reads the held-out counts in [the evaluation](evidence.html).
+Choose a community and budget to compare the four queue rules. The headline
+is the difference between top-two gap and raw similarity. The bars show
+labelled first matches as a share of the available slots. Local decisions
+stay separate from this benchmark.
+
+If the frozen evaluation changes, run `node scripts/preview-data.mjs` from
+the root to extract the new counts. The preview tests compare all 28 slices
+and the selection-set counts with the original dashboard.
+
 ## Run locally
 
 From a checkout, use a static server with JavaScript module support.

@@ -1,151 +1,604 @@
 <!doctype html>
 <html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="referrer" content="no-referrer">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src https://api.github.com; base-uri 'none'; form-action 'none'; object-src 'none'">
-  <title>Case Link · Review a possible duplicate</title>
-  <meta name="description" content="Try a read-only issue review. Distinguish the same fix from useful context before suggesting a link.">
-  <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="preview.css">
-  <script type="module" src="preview.js"></script>
-</head>
-<body>
-  <header class="wrap">
-    <a class="brand" href="./" aria-label="Case Link home">
-      <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke-width="3.4" stroke-linecap="round">
-        <path d="M13 21H9A7 7 0 0 1 9 7h4M19 11h4a7 7 0 0 1 0 14h-4" stroke="currentColor"/>
-        <path d="m10 17 12-2" stroke="#16947e"/>
-      </svg>Case Link
-    </a>
-    <nav><a href="evidence.html">Evaluation</a><a href="https://github.com/ALTERLK/case-link" rel="noreferrer">GitHub ↗</a></nav>
-  </header>
-  <main class="wrap">
-    <div class="hero">
-      <div>
-        <p class="tag"><span class="dot"></span> Read-only review</p>
-        <h1>Would you link these issues?</h1>
-        <p class="lead">A similar title can hide a different fix. Review one suggestion and decide what a maintainer should see.</p>
-      </div>
-    </div>
-    <div class="switch" role="group" aria-label="Choose a source">
-      <button id="practice" aria-pressed="true">Practice</button>
-      <button id="public" aria-pressed="false">Public GitHub issues</button>
-    </div>
-    <noscript>Enable JavaScript to compare titles. No account or repository access is needed.</noscript>
-    <section id="intake" class="panel" hidden aria-labelledby="intake-title">
-      <p class="tag">Public repositories only</p>
-      <h2 id="intake-title">Try your issue queue</h2>
-      <form id="source-form">
-        <label for="repo">Repository</label>
-        <div class="row">
-          <input id="repo" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="owner/repository" required maxlength="140">
-          <button class="primary" id="load" type="submit">Find similar titles</button>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src https://api.github.com; base-uri 'none'; form-action 'none'; object-src 'none'"
+    />
+    <title>Case Link · Review a possible duplicate</title>
+    <meta
+      name="description"
+      content="Try a read-only issue review. Distinguish the same fix from useful context before suggesting a link."
+    />
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="preview.css" />
+    <script type="module" src="preview.js"></script>
+  </head>
+  <body>
+    <header class="headrow">
+      <div class="inner spread">
+        <a class="brand row" href="./" aria-label="Case Link home"
+          ><svg
+            viewBox="0 0 32 32"
+            width="31"
+            height="31"
+            fill="none"
+            aria-hidden="true"
+            stroke="currentColor"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2.4"
+          >
+            <path d="M14 22H9a7 7 0 1 1 0-14h5M18 10h5a7 7 0 1 1 0 14h-5M11 16h10" stroke-width="3.8" />
+          </svg>
+          Case Link<span>Issue triage</span></a
+        >
+        <div class="switch" role="group" aria-label="Choose a source">
+          <button id="practice" aria-pressed="true">Practice</button>
+          <button id="public" aria-pressed="false">Public GitHub issues</button>
         </div>
-        <p id="selection"></p>
-        <p class="note" id="intake-detail"></p>
-        <p class="note">Only use public material you are allowed to review. Loading makes anonymous requests directly to GitHub. Its API can return other fields, including bodies. Only the issue number, title, state and opening date are used for the review. Reload to clear your answers.</p>
-        <p role="status" id="notice"></p>
-      </form>
-    </section>
-    <section id="review" aria-label="Review one pair">
-      <div class="bar">
-        <div class="tag" id="source">Invented example</div>
-        <div id="position" aria-live="polite"></div>
+
+        <nav class="row navend">
+          <span class="quality"><span class="dot"></span>Read-only</span>
+          <button id="to-benchmark">Benchmark ↓</button>
+          <a class="evidence" href="evidence.html" target="_blank" rel="noopener noreferrer">Evaluation</a>
+          <a href="https://github.com/ALTERLK/case-link" target="_blank" rel="noopener noreferrer"
+            >GitHub
+            <svg
+              width="14"
+              height="14"
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M6 18 18 6M6 6h12v12" /></svg
+          ></a>
+        </nav>
       </div>
-      <div class="pair panel">
-        <div class="ticket current">
-          <div class="meta"><span>Incoming issue</span><a id="new-link" rel="noreferrer" target="_blank" hidden></a></div>
-          <h2 id="new-title" tabindex="-1"></h2>
-          <div class="sub" id="new-sub"></div>
+    </header>
+    <main class="inner l-layout">
+      <div class="workspace">
+        <noscript
+          >Enable JavaScript to compare titles. No account or repository access is needed.</noscript
+        >
+        <section id="intake" class="panel" hidden aria-labelledby="intake-title">
+          <p class="tag">Public repositories only</p>
+          <h2 id="intake-title">Try your issue queue</h2>
+          <form id="source-form">
+            <label for="repo">Repository</label>
+            <div class="row">
+              <input
+                id="repo"
+                autocomplete="off"
+                autocapitalize="none"
+                spellcheck="false"
+                placeholder="owner/repository"
+                required
+                maxlength="140"
+              />
+              <button class="primary" id="load" type="submit">Find similar titles</button>
+            </div>
+            <p id="selection"></p>
+            <p class="note" id="intake-detail"></p>
+            <p class="note">
+              Only use public material you are allowed to review. Loading makes anonymous requests
+              directly to GitHub. Its API can return other fields, including bodies. Only the issue
+              number, title, state and opening date are used for the review. Reload to clear your
+              answers.
+            </p>
+            <p role="status" id="notice"></p>
+          </form>
+        </section>
+        <section id="review" aria-labelledby="review-title" hidden>
+          <div class="spread l-title">
+            <div class="eyebrow" id="source">Practice queue / Fictional issues</div>
+            <div class="l-count" id="reviewed" role="status"></div>
+          </div>
+          <div class="spread l-h">
+            <h1 id="review-title">Would you link these?</h1>
+            <div class="row l-countnav">
+              <button aria-label="Previous pair" id="prev">
+                <svg
+                  width="16"
+                  height="16"
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="m14 6-6 6 6 6" />
+                </svg>
+              </button>
+              <span id="position" class="mono" aria-live="polite"></span>
+              <button aria-label="Next pair" id="next">
+                <svg
+                  width="16"
+                  height="16"
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="m10 6 6 6-6 6" />
+                </svg>
+              </button>
+            </div>
+          </div>
+          <div class="l-pair">
+            <section class="l-ticket">
+              <div class="spread">
+                <span class="row"
+                  ><svg
+                    width="16"
+                    height="16"
+                    aria-hidden="true"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="M6 3h8l5 5v13H6z M14 3v6h5M9 13h7M9 17h5" />
+                  </svg>
+                  Incoming issue</span
+                >
+                <a id="new-link" rel="noopener noreferrer" target="_blank" hidden></a>
+              </div>
+              <h2 id="new-title" tabindex="-1"></h2>
+              <p id="new-sub"></p>
+            </section>
+            <section class="l-ticket">
+              <div class="spread">
+                <span class="l-connect" aria-hidden="true"
+                  ><svg
+                    width="18"
+                    height="18"
+                    aria-hidden="true"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path
+                      d="M10 14a4 4 0 0 0 6 0l4-4a4 4 0 0 0-6-6l-2 2M14 10a4 4 0 0 0-6 0l-4 4a4 4 0 0 0 6 6l2-2"
+                    /></svg></span
+                ><span class="row"
+                  ><svg
+                    width="16"
+                    height="16"
+                    aria-hidden="true"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="M4 10a8 8 0 1 1 1 7M4 4v6h6m2-3v6l4 2" />
+                  </svg>
+                  Earlier discussion</span
+                >
+                <a id="old-link" rel="noopener noreferrer" target="_blank" hidden></a>
+              </div>
+              <h2 id="old-title"></h2>
+              <p id="old-sub"></p>
+            </section>
+          </div>
+          <div class="l-prompt spread">
+            <h2>Your decision</h2>
+            <small id="local"></small>
+          </div>
+          <div id="ratings" role="group" aria-label="Assess this suggestion">
+            <button data-key="same">
+              <svg
+                width="19"
+                height="19"
+                aria-hidden="true"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path
+                  d="M10 14a4 4 0 0 0 6 0l4-4a4 4 0 0 0-6-6l-2 2M14 10a4 4 0 0 0-6 0l-4 4a4 4 0 0 0 6 6l2-2"
+                /></svg
+              ><span><strong>Possible duplicate</strong><small>Check for the same fix</small></span>
+            </button>
+            <button data-key="related">
+              <svg
+                width="19"
+                height="19"
+                aria-hidden="true"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M3 8l9-5 9 5-9 5zM3 12l9 5 9-5M3 16l9 5 9-5" /></svg
+              ><span><strong>Related context</strong><small>Keep as a reference</small></span>
+            </button>
+            <button data-key="reject">
+              <svg
+                width="19"
+                height="19"
+                aria-hidden="true"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="m6 6 12 12M6 18 18 6" /></svg
+              ><span><strong>Discard link</strong><small>Different problems</small></span>
+            </button>
+            <button data-key="unsure">
+              <svg
+                width="19"
+                height="19"
+                aria-hidden="true"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M10 3a7 7 0 1 1-.01 0M15 15l6 6" /></svg
+              ><span><strong>Need more detail</strong><small>Ask before deciding</small></span>
+            </button>
+          </div>
+          <div class="l-ctrl spread">
+            <p id="review-status" role="status"></p>
+            <button id="advance" hidden>
+              Next pair
+              <svg
+                width="16"
+                height="16"
+                aria-hidden="true"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M5 12h14M13 6l6 6-6 6" />
+              </svg>
+            </button>
+          </div>
+          <div class="review-actions">
+            <button id="finish">
+              Review feedback
+              <svg
+                width="15"
+                height="15"
+                aria-hidden="true"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M5 12h14M13 6l6 6-6 6" />
+              </svg>
+            </button>
+            <button id="restart" hidden>
+              <svg
+                width="14"
+                height="14"
+                aria-hidden="true"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M4 11a8 8 0 1 1 1 6M4 4v7h7" />
+              </svg>
+              Clear practice
+            </button>
+          </div>
+        </section>
+        <section id="feedback" class="panel" hidden aria-labelledby="feedback-title">
+          <p class="tag">Optional feedback</p>
+          <h2 id="feedback-title" tabindex="-1">What would make this useful?</h2>
+          <p id="tally"></p>
+          <div class="questions">
+            <label
+              >Your perspective
+              <select id="role">
+                <option value="skip">Prefer not to say</option>
+                <option value="maintainer">Project maintainer</option>
+                <option value="support">Support or issue triage</option>
+                <option value="contributor">Contributor</option>
+                <option value="visitor">Exploring</option>
+              </select>
+            </label>
+            <label
+              >What did you review?
+              <select id="use">
+                <option value="skip">Prefer not to say</option>
+                <option value="practice">Invented examples</option>
+                <option value="explore">A public example</option>
+                <option value="history">Past work I know</option>
+                <option value="live">An issue I am handling</option>
+              </select>
+            </label>
+            <label
+              >Biggest gap
+              <select id="gap">
+                <option value="skip">No comment</option>
+                <option value="version">Version or environment</option>
+                <option value="scope">Related but different scope</option>
+                <option value="cause">Root cause or actual fix</option>
+                <option value="history">Older issues missing</option>
+                <option value="noise">Too many weak matches</option>
+                <option value="effort">Extra work to check</option>
+                <option value="none">Nothing blocked me</option>
+              </select>
+            </label>
+            <label
+              >Would you try it again?
+              <select id="return">
+                <option value="skip">Prefer not to say</option>
+                <option value="yes">Yes</option>
+                <option value="maybe">With a change</option>
+                <option value="no">No</option>
+              </select>
+            </label>
+          </div>
+          <label class="check"
+            ><input type="checkbox" id="consent" />You may include my ratings in anonymous public
+            totals.</label
+          >
+          <p class="note">
+            Sharing is voluntary. ALTERLK uses responses to improve Case Link. The summary contains no
+            repo, issue text, IDs or timestamps. Private replies stay out of public reports unless you
+            opt in. No identifying quotes.
+          </p>
+          <textarea id="summary" readonly aria-label="Feedback summary" rows="5"></textarea>
+          <div class="actions">
+            <button id="copy" class="primary">Copy for a reply</button>
+            <a id="send" rel="noreferrer" target="_blank">Draft a public GitHub issue ↗</a>
+          </div>
+          <p role="status" id="sent"></p>
+          <p class="note">
+            Paste the summary into your reply to the person who invited you. Or preview it on GitHub
+            before publishing. A public issue shows your account and text to everyone. Keep names, issue
+            details and private data out.
+          </p>
+          <button id="resume">← Return to the pairs</button>
+        </section>
+        <details>
+          <summary>How does this work?</summary>
+          <p>
+            Practice uses three invented examples. The public queue compares recent titles from one
+            repository in this tab. It ranks earlier issues by shared terms and favours a clear lead over
+            the runner-up. A link with a prepared shortlist loads only the specified public pairs.
+          </p>
+          <p>
+            You can inspect the original discussions. The page never posts, closes or labels an issue. It
+            has no analytics, local database or automatic feedback submission. GitHub hosts the page and
+            handles API requests under its
+            <a
+              href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement"
+              rel="noreferrer"
+              >privacy statement</a
+            >.
+          </p>
+          <p>
+            These voluntary answers help improve the workflow. The
+            <a href="https://github.com/ALTERLK/case-link/blob/main/docs/shadow.md"
+              >separate evaluation protocol</a
+            >
+            compares semantic models under a fixed review budget with independent reviewers.
+          </p>
+        </details>
+      </div>
+      <aside id="l-eval" aria-labelledby="bench-title">
+        <div class="spread">
+          <div class="eyebrow">Offline benchmark</div>
+          <button id="l-info" aria-label="About the benchmark">
+            <svg
+              width="18"
+              height="18"
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M12 3a9 9 0 1 0 .001 0M12 11v5M12 8h.01" />
+            </svg>
+          </button>
         </div>
-        <div class="ticket older">
-          <div class="meta"><span>Earlier discussion</span><a id="old-link" rel="noreferrer" target="_blank" hidden></a></div>
-          <h2 id="old-title"></h2>
-          <div class="sub" id="old-sub"></div>
+        <h2 id="bench-title" tabindex="-1">How many links would you find?</h2>
+        <div class="l-pop">
+          <select id="l-data" aria-label="Community">
+            <option value="all">All communities</option>
+            <option value="gis">GIS</option>
+            <option value="mathematica">Mathematica</option>
+            <option value="physics">Physics</option>
+            <option value="tex">TeX</option>
+            <option value="unix">Unix</option>
+            <option value="wordpress">WordPress</option></select
+          ><svg
+            width="15"
+            height="15"
+            aria-hidden="true"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="m6 9 6 6 6-6" />
+          </svg>
+          <span id="sample-size"></span>
         </div>
-      </div>
-      <div class="ask">
-        <h3>What would you do?</h3><span class="note">No action is sent to the repository.</span>
-      </div>
-      <div id="ratings" role="group" aria-label="Assess this suggestion">
-        <button data-key="same"><strong>Check as duplicate</strong><span>Likely the same fix</span></button>
-        <button data-key="related"><strong>Keep as context</strong><span>Useful, separate scope</span></button>
-        <button data-key="reject"><strong>Discard this link</strong><span>Would send me off track</span></button>
-        <button data-key="unsure"><strong>Need more detail</strong><span>Cannot tell yet</span></button>
-      </div>
-      <div class="bar steps">
-        <div>
-          <button id="prev" aria-label="Previous pair">← Back</button>
-          <button id="next">Next pair →</button>
+        <div class="l-budget">
+          <div class="spread"><b>Review budget</b><span id="slots"></span></div>
+          <div id="budgets" role="group" aria-label="Review budget">
+            <button value="1">1%</button><button value="5">5%</button> <button value="10">10%</button
+            ><button value="20">20%</button>
+          </div>
         </div>
-        <button id="finish" class="primary">Review feedback</button>
+        <div class="l-gain" role="status" aria-atomic="true">
+          <strong id="gain"></strong><span id="comparison"></span>
+        </div>
+        <div class="l-bars">
+          <div>
+            <span>Top-two gap</span><progress aria-label="Top-two gap" id="score-gap"></progress><b></b>
+          </div>
+          <div>
+            <span>Raw similarity</span><progress aria-label="Raw similarity" id="score-raw"></progress
+            ><b></b>
+          </div>
+          <div>
+            <span>Neighbour mean</span><progress aria-label="Neighbour mean" id="score-local"></progress
+            ><b></b>
+          </div>
+          <div><span>BM25</span><progress aria-label="BM25" id="score-lexical"></progress><b></b></div>
+        </div>
+        <p>
+          <span id="finding"></span> The gap rule was chosen on a separate set. Your decisions do not
+          affect these results.
+        </p>
+        <button id="l-counter" hidden></button>
+        <a href="evidence.html" target="_blank" rel="noopener noreferrer"
+          >Explore all results
+          <svg
+            width="14"
+            height="14"
+            aria-hidden="true"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M6 18 18 6M6 6h12v12" /></svg
+        ></a>
+        <button id="to-review">Back to workspace ↑</button>
+      </aside>
+    </main>
+    <footer class="inner spread appfoot">
+      <span
+        >Case Link · ALTERLK　<a
+          href="https://github.com/ALTERLK/case-link/blob/main/docs/preview.md"
+          target="_blank"
+          rel="noopener noreferrer"
+          >Method &amp; limitations
+          <svg
+            width="14"
+            height="14"
+            aria-hidden="true"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M6 18 18 6M6 6h12v12" /></svg></a
+      ></span>
+      <a
+        href="https://github.com/ALTERLK/case-link/blob/main/docs/results.md"
+        target="_blank"
+        rel="noopener noreferrer"
+        >Decision memo
+        <svg
+          width="14"
+          height="14"
+          aria-hidden="true"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M6 18 18 6M6 6h12v12" /></svg
+      ></a>
+    </footer>
+    <dialog id="method" aria-labelledby="how">
+      <header>
+        <h2 id="how">How the review budget works</h2>
+        <button id="close" aria-label="Close">
+          <svg
+            width="18"
+            height="18"
+            aria-hidden="true"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="m6 6 12 12M6 18 18 6" />
+          </svg>
+        </button>
+      </header>
+      <div id="modal-text">
+        <p>
+          Each benchmark question has a labelled match. Choose a share of questions for review, rounded
+          down within each community. Each bar counts slots where the first suggestion was a labelled
+          match.
+        </p>
+        <p>
+          <b>Top-two gap</b> prioritises a clear lead over the second score.
+          <b>Raw similarity</b> prioritises the highest first score. <b>Neighbour mean</b> compares the
+          first score with the mean of the next seven. <b>BM25</b> uses keyword retrieval.
+        </p>
+        <p id="selection-note"></p>
+        <p>
+          These are offline retrieval results from six Stack Exchange communities. GitHub title reviews
+          here do not enter the benchmark. No time savings were measured.
+        </p>
+        <a href="evidence.html" target="_blank" rel="noopener noreferrer"
+          >Open the evaluation
+          <svg
+            width="14"
+            height="14"
+            aria-hidden="true"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M6 18 18 6M6 6h12v12" /></svg
+        ></a>
       </div>
-      <p id="review-status" class="note" role="status"></p>
-    </section>
-    <section id="feedback" class="panel" hidden aria-labelledby="feedback-title">
-      <p class="tag">Optional feedback</p>
-      <h2 id="feedback-title" tabindex="-1">What would make this useful?</h2>
-      <p id="tally"></p>
-      <div class="questions">
-        <label>Your perspective
-          <select id="role">
-            <option value="skip">Prefer not to say</option>
-            <option value="maintainer">Project maintainer</option>
-            <option value="support">Support or issue triage</option>
-            <option value="contributor">Contributor</option>
-            <option value="visitor">Exploring</option>
-          </select>
-        </label>
-        <label>What did you review?
-          <select id="use">
-            <option value="skip">Prefer not to say</option>
-            <option value="practice">Invented examples</option>
-            <option value="explore">A public example</option>
-            <option value="history">Past work I know</option>
-            <option value="live">An issue I am handling</option>
-          </select>
-        </label>
-        <label>Biggest gap
-          <select id="gap">
-            <option value="skip">No comment</option>
-            <option value="version">Version or environment</option>
-            <option value="scope">Related but different scope</option>
-            <option value="cause">Root cause or actual fix</option>
-            <option value="history">Older issues missing</option>
-            <option value="noise">Too many weak matches</option>
-            <option value="effort">Extra work to check</option>
-            <option value="none">Nothing blocked me</option>
-          </select>
-        </label>
-        <label>Would you try it again?
-          <select id="return">
-            <option value="skip">Prefer not to say</option>
-            <option value="yes">Yes</option>
-            <option value="maybe">With a change</option>
-            <option value="no">No</option>
-          </select>
-        </label>
-      </div>
-      <label class="check"><input type="checkbox" id="consent">You may include my ratings in anonymous public totals.</label>
-      <p class="note">Sharing is voluntary. Kai Lim uses responses to improve Case Link. The summary contains no repo, issue text, IDs or timestamps. Private replies stay out of public reports unless you opt in. No identifying quotes.</p>
-      <textarea id="summary" readonly aria-label="Feedback summary" rows="5"></textarea>
-      <div class="actions">
-        <button id="copy" class="primary">Copy for a reply</button>
-        <a id="send" rel="noreferrer" target="_blank">Draft a public GitHub issue ↗</a>
-      </div>
-      <p role="status" id="sent"></p>
-      <p class="note">Paste the summary into your reply to the person who invited you. Or preview it on GitHub before publishing. A public issue shows your account and text to everyone. Keep names, issue details and private data out.</p>
-      <button id="resume">← Return to the pairs</button>
-    </section>
-    <details>
-      <summary>How does this work?</summary>
-      <p>Practice uses three invented examples. The public queue compares recent titles from one repository in this tab. It ranks earlier issues by shared terms and favours a clear lead over the runner-up. A link with a prepared shortlist loads only the specified public pairs.</p>
-      <p>You can inspect the original discussions. The page never posts, closes or labels an issue. It has no analytics, local database or automatic feedback submission. GitHub hosts the page and handles API requests under its <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" rel="noreferrer">privacy statement</a>.</p>
-      <p>These voluntary answers help improve the workflow. The <a href="https://github.com/ALTERLK/case-link/blob/main/docs/shadow.md">separate evaluation protocol</a> compares semantic models under a fixed review budget with independent reviewers.</p>
-    </details>
-  </main>
-  <footer class="wrap"><span>Case Link · Kai Lim</span><a href="https://github.com/ALTERLK/case-link/blob/main/docs/preview.md">Method &amp; limitations ↗</a></footer>
-</body>
+    </dialog>
+  </body>
 </html>

@@ -89,3 +89,15 @@ test("feedback contains whitelisted fields only and denies publication by defaul
   assert.throws(()=>receipt("recent",[null],{}));
   assert.throws(()=>receipt("practice",["unknown"],{}));
 });
+
+test("preview counts match each frozen evaluation slice", async () => {
+  const { readFileSync } = await import("node:fs");
+  const { communities, selectionSet } = await import("../docs/preview-data.mjs");
+  const html = readFileSync(new URL("../docs/evidence.html", import.meta.url), "utf8");
+  const { queue } = JSON.parse(html.split('<script type="application/json" id="evidence">')[1].split("</script>")[0]);
+  assert.deepEqual(Object.keys(communities), Object.keys(queue.groups));
+  assert.deepEqual(selectionSet, queue.selection);
+  for (const [name, {n,budgets}] of Object.entries(queue.groups)) {
+    assert.deepEqual(communities[name], {n,budgets});
+  }
+});
