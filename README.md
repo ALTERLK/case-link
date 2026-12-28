@@ -4,7 +4,7 @@ Case Link finds pairs of GitHub issues that may describe the same problem and qu
 
 [Try it in the browser](https://alterlk.github.io/case-link/) with three invented pairs, or enter a public repository to compare its recent issue titles. [docs/preview.md](docs/preview.md) explains how the pairs are chosen and what happens to your answers.
 
-A team can only check a few suggestions, so the order of the queue matters. On 7,247 held-out questions with time for 360 reviews, adding a cross-encoder raised first-place matches from 1,242 to 1,253 but cut the labelled links found from 229 to 220. Sorting by the gap between the top two scores found 239, and that is the default. The [decision memo](docs/results.md) has the full comparison, [docs/experiments.md](docs/experiments.md) the steps to reproduce it.
+A team can only check a few suggestions, so the order of the queue matters. On 7,247 held-out Stack Exchange questions with time for 360 reviews, adding a cross-encoder to the learned ranker raised first-place matches from 1,242 to 1,253 but cut the labelled links found from 229 to 220. Sorting by the gap between the top two scores found 239, and that is the default. The [decision memo](docs/results.md) has the full comparison, [docs/experiments.md](docs/experiments.md) the steps to reproduce it.
 
 [![Review capacity, ranking alternatives and the deployment decision](docs/evidence.png)](docs/results.md)
 
