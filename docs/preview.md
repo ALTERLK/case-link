@@ -24,7 +24,7 @@ If you prefer, answer just one question in your own words. Which detail would ch
 
 - The summary contains the review mode, number offered, decision counts, optional categories and permission to include ratings in public totals. The default is no. A public issue alone does not grant permission to reproduce a quote or identify an organisation in a report.
 - The page has no analytics, cookies set by the app, persistent answer store or feedback endpoint. GitHub Pages serves static files. A public queue fetch goes directly to the [GitHub API](https://docs.github.com/en/rest/issues/issues) with credentials omitted. The API response can include bodies and account information. The app keeps only numbers, titles, states and dates for ranking and display. Reload to clear the review. Hosts, email and GitHub have their own logging and retention policies.
-- Switching sources starts a fresh review. A shared link can appear in browser history and correspondence. Avoid entering anything private. Do not forward or upload original tickets.
+- Practice and the public queue keep their answers while the page is open. Loading another repository replaces the public review. A shared link can appear in browser history and correspondence. Avoid entering anything private. Do not forward or upload original tickets.
 
 ## What a response establishes
 

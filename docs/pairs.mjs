@@ -107,6 +107,21 @@ export async function loadPairs(repo, pairs, signal, request=fetch) {
   return {items:recent([...rows.values()]), count:rows.size};
 }
 
+// One review per source. Switching sources returns to its answers. A new start
+// replaces only the review from the same source.
+export function reviews() {
+  const saved = new Map();
+  return {
+    start(mode, items, repo="", count=0) {
+      const review = {mode, items, repo, count, votes:items.map(() => null), at:0};
+      saved.set(mode === "practice" ? "practice" : "public", review);
+      return review;
+    },
+    resume:source => saved.get(source),
+    clear:source => saved.delete(source)
+  };
+}
+
 export const answers = ["same","related","reject","unsure"];
 const allowed = {
   source:["practice","selected","recent"],

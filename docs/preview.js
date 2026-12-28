@@ -1,5 +1,5 @@
 import { communities, selectionSet } from "./preview-data.mjs";
-import { loadPairs, selection, receipt, answers } from "./pairs.mjs";
+import { loadPairs, selection, receipt, reviews, answers } from "./pairs.mjs";
 const $ = (id) => document.getElementById(id);
 const practice = [
   {
@@ -33,6 +33,7 @@ const practice = [
     },
   },
 ];
+const saved = reviews();
 let prepared;
 let run,
   serial = 0,
@@ -71,12 +72,13 @@ function reset() {
   say("sent", "");
   run = null;
 }
-function start(mode, items, repo = "", count = 0) {
-  run = { mode, items, repo, count, votes: items.map(() => null), at: 0 };
+function show(review) {
+  run = review;
+  const invented = run.mode === "practice";
   visible("intake", false);
-  $("use").disabled = mode === "practice";
-  $("use").value = mode === "practice" ? "practice" : "skip";
-  $("use").querySelector('[value="practice"]').disabled = mode !== "practice";
+  $("use").disabled = invented;
+  $("use").value = invented ? "practice" : "skip";
+  $("use").querySelector('[value="practice"]').disabled = !invented;
   draw(false);
 }
 function labelTicket(id, item) {
@@ -116,11 +118,13 @@ function draw(focus = true) {
   mark();
   if (focus) $("new-title").focus();
 }
-function choose(mode) {
+function choose(source, form = false) {
   reset();
-  for (const id of ["public", "practice"]) $(id).setAttribute("aria-pressed", String(id === mode));
-  visible("intake", mode === "public");
-  if (mode === "practice") start("practice", practice);
+  for (const id of ["public", "practice"]) $(id).setAttribute("aria-pressed", String(id === source));
+  const review = form ? undefined : saved.resume(source);
+  visible("intake", source === "public" && !review);
+  if (review) show(review);
+  else if (source === "practice") show(saved.start("practice", practice));
   else describe();
 }
 function picked() {
@@ -167,7 +171,7 @@ async function submit(e) {
       return;
     }
     say("notice", "");
-    start(pairs.length ? "selected" : "recent", items, repo, count);
+    show(saved.start(pairs.length ? "selected" : "recent", items, repo, count));
     $("new-title").focus();
   } catch (err) {
     if (req !== serial) return;
@@ -239,7 +243,8 @@ $("practice").onclick = () => {
 };
 $("public").onclick = () => {
   if (!$("intake").hidden) return;
-  choose("public");
+  // Pressed during a public review, it opens the form for another repository.
+  choose("public", $("public").getAttribute("aria-pressed") === "true");
 };
 for (const b of buttons)
   b.onclick = () => {
@@ -275,6 +280,7 @@ $("copy").onclick = async () => {
 function route() {
   prepared = selection(location.hash);
   $("repo").value = prepared?.repo || "";
+  saved.clear("public");
   choose(prepared ? "public" : "practice");
 }
 window.addEventListener("hashchange", route);
@@ -308,7 +314,7 @@ function reviewState() {
   visible("advance", rated && n < total);
   visible("restart", run.mode === "practice" && n > 0);
   say("reviewed", n + " of " + total + " reviewed");
-  say("local", rated ? "Saved in this tab" : "Local only");
+  say("local", rated ? "Kept while this page is open" : "Local only");
   say(
     "review-status",
     !rated
@@ -327,6 +333,7 @@ $("advance").onclick = () => {
   }
 };
 $("restart").onclick = () => {
+  saved.clear("practice");
   choose("practice");
   $("new-title").focus();
 };

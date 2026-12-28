@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import {validRepo, selection, ticket, loadPairs, receipt, recent} from "../docs/pairs.mjs";
+import {validRepo, selection, ticket, loadPairs, receipt, recent, reviews} from "../docs/pairs.mjs";
 
 const repo = "reader/example";
 function row(n, t, s="open") {
@@ -76,6 +76,24 @@ test("limited to three 100-record pages",async()=>{
   let calls=0;
   const out=await loadPairs(repo,[],null,async()=>json(calls++ ? Array(100).fill(rows[0]) : repoInfo));
   assert.equal(calls,4);assert.equal(out.count,1);
+});
+
+test("answers survive a change of source until that source starts again",()=>{
+  const saved=reviews();
+  assert.equal(saved.resume("practice"),undefined);
+  const practice=saved.start("practice",[{},{},{}]);
+  practice.votes[1]="related";practice.at=1;
+  saved.start("recent",[{},{}],repo,40).votes[0]="same";
+  assert.deepEqual(saved.resume("practice").votes,[null,"related",null]);
+  assert.equal(saved.resume("practice").at,1);
+  assert.deepEqual(saved.resume("public").votes,["same",null]);
+  saved.start("selected",[{}],"reader/other",2);
+  assert.equal(saved.resume("public").repo,"reader/other");
+  assert.deepEqual(saved.resume("public").votes,[null]);
+  assert.equal(saved.resume("practice"),practice);
+  saved.clear("practice");
+  assert.equal(saved.resume("practice"),undefined);
+  assert.equal(saved.resume("public").repo,"reader/other");
 });
 
 test("feedback contains whitelisted fields only and denies publication by default",()=>{
