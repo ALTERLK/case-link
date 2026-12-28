@@ -31,7 +31,6 @@ body {
   margin: 0;
   min-height: 100vh;
   font: 14px/1.5 var(--sans);
-  font-variant-numeric: tabular-nums;
   color: var(--ink);
   background: var(--bg);
 }
@@ -210,6 +209,14 @@ svg {
 }
 .l-count {
   flex-shrink: 0;
+}
+/* Digits that line up or change in place. Tabular figures also widen Inter's hyphen. */
+.l-count,
+.l-pop > span,
+#slots,
+.l-gain strong,
+.l-bars b {
+  font-variant-numeric: tabular-nums;
 }
 .l-h {
   margin: 6px 0 14px;
