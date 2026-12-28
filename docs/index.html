@@ -29,12 +29,16 @@
     <meta property="og:image:width" content="1600" />
     <meta property="og:image:height" content="900" />
     <meta name="twitter:card" content="summary_large_image" />
-    <link rel="icon" href="data:," />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none' stroke='%231d5fb8' stroke-width='3.8' stroke-linecap='round'%3E%3Cpath d='M14 22H9a7 7 0 1 1 0-14h5M18 10h5a7 7 0 1 1 0 14h-5M11 16h10'/%3E%3C/svg%3E"
+    />
     <link rel="stylesheet" href="preview.css" />
     <script type="module" src="preview.js"></script>
   </head>
   <body>
-    <header class="headrow">
+    <header class="top">
       <div class="inner spread">
         <a class="brand row" href="./" aria-label="Case Link home"
           ><svg
@@ -50,17 +54,11 @@
           >
             <path d="M14 22H9a7 7 0 1 1 0-14h5M18 10h5a7 7 0 1 1 0 14h-5M11 16h10" stroke-width="3.8" />
           </svg>
-          Case Link<span>Issue triage</span></a
+          Case Link</a
         >
-        <div class="switch" role="group" aria-label="Choose a source">
-          <button id="practice" aria-pressed="true">Practice</button>
-          <button id="public" aria-pressed="false">Public GitHub issues</button>
-        </div>
-
-        <nav class="row navend">
-          <span class="quality">Read-only</span>
+        <nav class="row">
           <button id="to-benchmark">Benchmark ↓</button>
-          <a class="evidence" href="evidence.html" target="_blank" rel="noopener noreferrer">Evaluation</a>
+          <a href="evidence.html">Evaluation</a>
           <a href="https://github.com/ALTERLK/case-link" target="_blank" rel="noopener noreferrer"
             >GitHub
             <svg
@@ -89,6 +87,10 @@
             No sign-in is required.
           </p>
         </noscript>
+        <div class="switch" role="group" aria-label="Choose a source">
+          <button id="practice" aria-pressed="true">Practice</button>
+          <button id="public" aria-pressed="false">Public GitHub issues</button>
+        </div>
         <section id="intake" class="panel" hidden aria-labelledby="intake-title">
           <p class="tag">Public repositories only</p>
           <h2 id="intake-title">Try your issue queue</h2>
@@ -109,10 +111,10 @@
             <p id="selection"></p>
             <p class="note" id="intake-detail"></p>
             <p class="note">
-              Only use public material you are allowed to review. Loading makes anonymous requests
-              directly to GitHub. Its API can return other fields, including bodies. Only the issue
-              number, title, state and opening date are used for the review. Reload to clear your
-              answers.
+              This page reads issues. It cannot comment on them, label them or close them. Only use
+              public material you are allowed to review. Loading makes anonymous requests directly to
+              GitHub. Its API can return other fields, including bodies. Only the issue number, title,
+              state and opening date are used for the review. Reload to clear your answers.
             </p>
             <p role="status" id="notice"></p>
           </form>
@@ -499,8 +501,32 @@
           The gap rule was chosen on a separate set. Your decisions do not affect these results.
         </p>
         <button id="l-counter" hidden></button>
-        <a href="evidence.html" target="_blank" rel="noopener noreferrer"
+        <a href="evidence.html"
           >Explore all results
+          <svg
+            width="14"
+            height="14"
+            aria-hidden="true"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M5 12h14M13 6l6 6-6 6" /></svg
+        ></a>
+        <button id="to-review">Back to workspace ↑</button>
+      </aside>
+    </main>
+    <footer class="inner spread foot">
+      <span>Case Link by ALTERLK</span>
+      <div>
+        <a
+          href="https://github.com/ALTERLK/case-link/blob/main/docs/preview.md"
+          target="_blank"
+          rel="noopener noreferrer"
+          >Method and limitations
           <svg
             width="14"
             height="14"
@@ -514,16 +540,11 @@
           >
             <path d="M6 18 18 6M6 6h12v12" /></svg
         ></a>
-        <button id="to-review">Back to workspace ↑</button>
-      </aside>
-    </main>
-    <footer class="inner spread appfoot">
-      <span
-        >Case Link · ALTERLK　<a
-          href="https://github.com/ALTERLK/case-link/blob/main/docs/preview.md"
+        <a
+          href="https://github.com/ALTERLK/case-link/blob/main/docs/results.md"
           target="_blank"
           rel="noopener noreferrer"
-          >Method &amp; limitations
+          >Decision memo
           <svg
             width="14"
             height="14"
@@ -535,26 +556,9 @@
             stroke-linecap="round"
             stroke-linejoin="round"
           >
-            <path d="M6 18 18 6M6 6h12v12" /></svg></a
-      ></span>
-      <a
-        href="https://github.com/ALTERLK/case-link/blob/main/docs/results.md"
-        target="_blank"
-        rel="noopener noreferrer"
-        >Decision memo
-        <svg
-          width="14"
-          height="14"
-          aria-hidden="true"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="1.8"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-        >
-          <path d="M6 18 18 6M6 6h12v12" /></svg
-      ></a>
+            <path d="M6 18 18 6M6 6h12v12" /></svg
+        ></a>
+      </div>
     </footer>
     <dialog id="method" aria-labelledby="how">
       <header>
@@ -591,7 +595,7 @@
           These are offline retrieval results from six Stack Exchange communities. GitHub title reviews
           here do not enter the benchmark. No time savings were measured.
         </p>
-        <a href="evidence.html" target="_blank" rel="noopener noreferrer"
+        <a href="evidence.html"
           >Open the evaluation
           <svg
             width="14"
@@ -604,7 +608,7 @@
             stroke-linecap="round"
             stroke-linejoin="round"
           >
-            <path d="M6 18 18 6M6 6h12v12" /></svg
+            <path d="M5 12h14M13 6l6 6-6 6" /></svg
         ></a>
       </div>
     </dialog>
