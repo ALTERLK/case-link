@@ -19,10 +19,16 @@ def test_offline_dashboard_matches_frozen_reports():
     assert "default-src 'none'" in html
     assert "fetch(" not in html and "XMLHttpRequest" not in html
     assert not re.search(r"<(?:script|iframe|img)\b[^>]*\bsrc=", html)
+    links = set(re.findall(r'<a\b[^>]*\bhref="([^"]+)"', html))
+    assert "./" in links
     assert all(
-        url.startswith("https://github.com/ALTERLK/case-link")
-        for url in re.findall(r'href="([^"]+)"', html)
+        url.startswith("https://github.com/ALTERLK/case-link") for url in links - {"./"}
     )
+    # The tab icon is embedded. Only the canonical address points to the site.
+    assert re.findall(r'<link rel="(\w+)"[^>]*\bhref="(data:|https:)', html) == [
+        ("canonical", "https:"),
+        ("icon", "data:"),
+    ]
     data = json.loads(html.split('id="evidence">')[1].split("</script>")[0])
     all_groups = data["queue"]["groups"]["all"]
     assert all_groups["budgets"]["5"]["local"] == 246

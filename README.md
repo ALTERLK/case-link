@@ -22,7 +22,7 @@ A [chronological replay](reports/transfer.json) tested 5,630 public issues acros
 
 Try one suggestion on an invented example or load issues from a public repository you know. The [browser preview](https://alterlk.github.io/case-link/) uses a local title search for recent issues. It can also display a selected shortlist. You decide whether to share feedback. No repository changes or sign-in are required to review.
 
-Open [docs/evidence.html](docs/evidence.html) locally after cloning, or [download it](https://github.com/ALTERLK/case-link/raw/refs/heads/main/docs/evidence.html). Everything the interactive report uses is embedded in the file. Switch budget, domain, model and replay depth. To try a ballot using invented tickets, install the core dependencies in a Python 3.12 environment and run the following command.
+Open [docs/evidence.html](docs/evidence.html) locally after cloning, or [download it](https://github.com/ALTERLK/case-link/raw/refs/heads/main/docs/evidence.html). The interactive report works offline from that one file. Switch budget, domain, model and replay depth. To try a ballot using invented tickets, install the core dependencies in a Python 3.12 environment and run the following command.
 
 ```sh
 python -m pip install -r requirements-core.txt
